@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
   --bg: #f8fafc;
   --surface: #ffffff;
   --surface-2: #f1f5f9;
-  --code-bg: #0f172a;
+  --surface-hover: #e2e8f0;
+  --code-bg: #0d1321;
   --code-fg: #e2e8f0;
   --fg: #0f172a;
   --fg-secondary: #334155;
@@ -14,40 +16,42 @@
   --primary: #2563eb;
   --primary-soft: rgba(37, 99, 235, 0.08);
   --accent: #7c3aed;
-  --accent-soft: rgba(124, 58, 237, 0.08);
+  --accent-soft: rgba(124, 58, 237, 0.09);
   --success: #059669;
-  --success-soft: rgba(5, 150, 105, 0.08);
+  --success-soft: rgba(5, 150, 105, 0.09);
   --warning: #d97706;
-  --warning-soft: rgba(217, 119, 6, 0.09);
+  --warning-soft: rgba(217, 119, 6, 0.1);
   --error: #dc2626;
-  --error-soft: rgba(220, 38, 38, 0.08);
+  --error-soft: rgba(220, 38, 38, 0.09);
   --cyan: #0891b2;
-  --cyan-soft: rgba(8, 145, 178, 0.08);
+  --cyan-soft: rgba(8, 145, 178, 0.09);
 }
 
 [data-theme="dark"] {
-  --bg: #0b0f19;
+  color-scheme: dark;
+  --bg: #0a0e17;
   --surface: #111623;
-  --surface-2: #171e2e;
+  --surface-2: #171e2f;
+  --surface-hover: #1f293d;
   --code-bg: #070a12;
   --code-fg: #dbeafe;
   --fg: #f1f5f9;
   --fg-secondary: #cbd5e1;
   --fg-muted: #8b9bb4;
-  --border: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(148, 163, 184, 0.25);
+  --border: rgba(148, 163, 184, 0.12);
+  --border-strong: rgba(148, 163, 184, 0.24);
   --primary: #60a5fa;
-  --primary-soft: rgba(96, 165, 250, 0.11);
+  --primary-soft: rgba(96, 165, 250, 0.12);
   --accent: #a78bfa;
-  --accent-soft: rgba(167, 139, 250, 0.11);
+  --accent-soft: rgba(167, 139, 250, 0.12);
   --success: #34d399;
-  --success-soft: rgba(52, 211, 153, 0.1);
+  --success-soft: rgba(52, 211, 153, 0.11);
   --warning: #fbbf24;
-  --warning-soft: rgba(251, 191, 36, 0.1);
+  --warning-soft: rgba(251, 191, 36, 0.11);
   --error: #f87171;
-  --error-soft: rgba(248, 113, 113, 0.11);
+  --error-soft: rgba(248, 113, 113, 0.12);
   --cyan: #22d3ee;
-  --cyan-soft: rgba(34, 211, 238, 0.1);
+  --cyan-soft: rgba(34, 211, 238, 0.11);
 }
 
 html {
@@ -62,7 +66,6 @@ body {
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 .font-mono-code {
@@ -82,11 +85,11 @@ body {
 
 @keyframes pulseRing {
   0% { opacity: 0.85; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(1.08); }
 }
 
 .active-glow {
-  animation: pulseRing 1.35s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation: pulseRing 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   transform-box: fill-box;
   transform-origin: center;
 }

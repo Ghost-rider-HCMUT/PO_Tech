@@ -45,11 +45,11 @@ function loadStore() {
 }
 
 const NAV_ITEMS = [
-  { id: "roadmap", label: "Lộ trình học", short: "Lộ trình", desc: "5 phần · 20 bài đọc nhanh", icon: BookOpen },
-  { id: "simulator", label: "Luồng hệ thống", short: "Luồng chạy", desc: "BFF · MCS · BPM · T24 · Thẻ", icon: Zap },
-  { id: "postman", label: "Thực hành Postman", short: "Postman", desc: "Bấm thử 5 API ngân hàng", icon: FlaskConical },
-  { id: "products", label: "Sản phẩm Bank", short: "Sản phẩm", desc: "6 mảng nghiệp vụ chính", icon: Landmark },
-  { id: "hub", label: "Ôn tập & Sổ tay", short: "Sổ tay", desc: "Quiz · Checklist · Từ điển", icon: Target }
+  { id: "roadmap", label: "Lộ trình", icon: BookOpen },
+  { id: "simulator", label: "Luồng hệ thống", short: "Luồng", icon: Zap },
+  { id: "postman", label: "Lab Postman", short: "Postman", icon: FlaskConical },
+  { id: "products", label: "Sản phẩm Bank", short: "Sản phẩm", icon: Landmark },
+  { id: "hub", label: "Ôn tập & Sổ tay", short: "Sổ tay", icon: Target }
 ];
 
 export default function App() {
@@ -74,11 +74,11 @@ export default function App() {
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", store.theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute("content", store.theme === "dark" ? "#0b0f19" : "#f8fafc");
+    if (metaTheme) metaTheme.setAttribute("content", store.theme === "dark" ? "#0a0e17" : "#f8fafc");
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
     } catch {
-      /* ignore quota */
+      /* ignore */
     }
   }, [store]);
 
@@ -97,7 +97,7 @@ export default function App() {
       setInstallModalOpen(false);
       showToast("Đã cài App về máy thành công!");
     };
-    const onOfflineReady = () => showToast("Đã lưu bản offline — bạn có thể mở học không cần mạng.");
+    const onOfflineReady = () => showToast("Đã lưu bản offline — mở học không cần mạng.");
     const onUpdateAvailable = (e) => setUpdateBanner(() => e.detail.updateSW);
 
     window.addEventListener("beforeinstallprompt", onBeforeInstall);
@@ -145,7 +145,7 @@ export default function App() {
       if (store.quizAnswers[idx] === q.answer) quizCorrect++;
     });
 
-    return { totalLessons, doneLessons, totalCriteria, doneCriteria, pct, quizCorrect };
+    return { totalLessons, doneLessons, pct, quizCorrect };
   }, [store]);
 
   const handleExport = () => {
@@ -185,97 +185,71 @@ export default function App() {
     showToast("Đã đặt lại tiến độ.");
   };
 
-  const activeNav = NAV_ITEMS.find((n) => n.id === view) || NAV_ITEMS[0];
-
   return (
-    <div className="min-h-screen flex bg-[var(--bg)] text-[var(--fg)]">
-      {/* Desktop Left Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-60 lg:fixed lg:inset-y-0 border-r border-[var(--border)] bg-[var(--surface)] z-30">
-        <div className="px-5 h-15 flex items-center gap-3 border-b border-[var(--border)]">
-          <img src="./icons/favicon.svg" alt="BankTech PO" className="w-8 h-8 rounded-lg shrink-0" />
-          <div className="min-w-0">
-            <div className="font-semibold text-sm tracking-tight truncate">BankTech PO</div>
-            <div className="text-[11px] text-[var(--fg-muted)] truncate">Sổ tay tự học PO Bank</div>
-          </div>
-        </div>
-
-        <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active = view === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => { setView(item.id); window.scrollTo({ top: 0, behavior: "smooth" }); }}
-                className={`w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-3 transition cursor-pointer ${
-                  active
-                    ? "bg-[var(--primary-soft)] text-[var(--primary)] font-semibold"
-                    : "text-[var(--fg-secondary)] hover:bg-[var(--surface-2)] hover:text-[var(--fg)] font-medium"
-                }`}
-              >
-                <Icon className="w-4 h-4 shrink-0" />
-                <span className="text-[13.5px] truncate">{item.label}</span>
-              </button>
-            );
-          })}
-        </nav>
-
-        <div className="p-4 border-t border-[var(--border)] space-y-3">
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-[var(--fg-muted)] font-medium">Đã học</span>
-              <span className="font-semibold text-[var(--fg)]">{stats.doneLessons}/{stats.totalLessons} bài · {stats.pct}%</span>
-            </div>
-            <div className="w-full h-1.5 rounded-full bg-[var(--surface-2)] overflow-hidden">
-              <div
-                className="h-full rounded-full bg-[var(--primary)] transition-all duration-300"
-                style={{ width: `${stats.pct}%` }}
-              />
-            </div>
-          </div>
-
+    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--fg)]">
+      {/* Single Unified Top Navigation Bar (Eliminates Double Sidebar!) */}
+      <header className="sticky top-0 z-30 h-15 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
+          {/* Brand */}
           <button
-            onClick={() => setInstallModalOpen(true)}
-            className={`w-full py-2 px-3 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition cursor-pointer border ${
-              isStandalone
-                ? "bg-[var(--success-soft)] text-[var(--success)] border-transparent"
-                : "bg-[var(--surface-2)] text-[var(--fg)] border-[var(--border)] hover:border-[var(--border-strong)]"
-            }`}
+            onClick={() => { setView("roadmap"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+            className="flex items-center gap-2.5 shrink-0 cursor-pointer"
           >
-            {isStandalone ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Smartphone className="w-3.5 h-3.5" />}
-            {isStandalone ? "Đang mở dạng App" : "Kéo icon về máy"}
+            <img src="./icons/favicon.svg" alt="BankTech PO" className="w-8 h-8 rounded-lg" />
+            <span className="font-semibold text-[15px] tracking-tight">BankTech PO</span>
           </button>
-        </div>
-      </aside>
 
-      {/* Main Content Area */}
-      <div className="flex-1 lg:pl-60 flex flex-col min-w-0">
-        <header className="sticky top-0 z-20 h-15 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md px-4 sm:px-8 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <img src="./icons/favicon.svg" alt="PO" className="w-7 h-7 rounded-lg lg:hidden shrink-0" />
-            <div className="min-w-0 flex items-baseline gap-2.5">
-              <h1 className="font-semibold text-base tracking-tight truncate">{activeNav.label}</h1>
-              <span className="text-xs text-[var(--fg-muted)] truncate hidden sm:inline">{activeNav.desc}</span>
+          {/* Desktop Center Nav */}
+          <nav className="hidden md:flex items-center gap-1" aria-label="Điều hướng chính">
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const active = view === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => { setView(item.id); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                  className={`px-3.5 py-2 rounded-lg text-[13.5px] inline-flex items-center gap-2 transition cursor-pointer ${
+                    active
+                      ? "bg-[var(--surface-2)] text-[var(--fg)] font-semibold"
+                      : "text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--surface-2)]/60 font-medium"
+                  }`}
+                >
+                  <Icon className={`w-4 h-4 ${active ? "text-[var(--primary)]" : ""}`} />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Right Controls */}
+          <div className="flex items-center gap-2 shrink-0">
+            {/* Compact Progress Indicator */}
+            <div
+              className="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-[var(--surface)] border border-[var(--border)] text-xs"
+              title={`Đã hoàn thành ${stats.doneLessons}/${stats.totalLessons} bài học`}
+            >
+              <div className="w-12 h-1.5 rounded-full bg-[var(--surface-2)] overflow-hidden">
+                <div className="h-full bg-[var(--success)] rounded-full transition-all" style={{ width: `${stats.pct}%` }} />
+              </div>
+              <span className="font-semibold text-[var(--fg-secondary)] tabular-nums">{stats.pct}%</span>
             </div>
-          </div>
-
-          <div className="flex items-center gap-1.5 shrink-0">
-            <span className="lg:hidden px-2.5 py-1 rounded-full bg-[var(--surface-2)] text-[var(--fg-secondary)] text-xs font-semibold">
-              {stats.pct}%
-            </span>
 
             <button
               onClick={() => setInstallModalOpen(true)}
-              className="lg:hidden p-2 rounded-lg text-[var(--fg-secondary)] hover:bg-[var(--surface-2)] cursor-pointer"
-              title="Kéo icon về máy"
-              aria-label="Kéo icon về máy"
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer border ${
+                isStandalone
+                  ? "bg-[var(--success-soft)] text-[var(--success)] border-transparent"
+                  : "bg-[var(--surface)] text-[var(--fg)] border-[var(--border)] hover:border-[var(--border-strong)]"
+              }`}
+              title="Kéo icon App về điện thoại hoặc máy tính"
             >
-              <Smartphone className="w-4 h-4" />
+              {isStandalone ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Smartphone className="w-3.5 h-3.5 text-[var(--primary)]" />}
+              <span className="hidden lg:inline">{isStandalone ? "Đã cài App" : "Cài về máy"}</span>
             </button>
 
             <button
               onClick={() => setStore((s) => ({ ...s, theme: s.theme === "dark" ? "light" : "dark" }))}
-              className="p-2 rounded-lg text-[var(--fg-secondary)] hover:bg-[var(--surface-2)] cursor-pointer transition"
+              className="p-2 rounded-lg text-[var(--fg-secondary)] hover:text-[var(--fg)] hover:bg-[var(--surface-2)] border border-transparent hover:border-[var(--border)] cursor-pointer transition"
               title="Đổi chế độ Sáng / Tối"
               aria-label="Đổi chế độ Sáng / Tối"
             >
@@ -285,7 +259,7 @@ export default function App() {
             <div className="relative">
               <button
                 onClick={() => setDataMenuOpen((o) => !o)}
-                className="p-2 rounded-lg text-[var(--fg-secondary)] hover:bg-[var(--surface-2)] cursor-pointer transition"
+                className="p-2 rounded-lg text-[var(--fg-secondary)] hover:text-[var(--fg)] hover:bg-[var(--surface-2)] border border-transparent hover:border-[var(--border)] cursor-pointer transition"
                 title="Sao lưu tiến độ"
                 aria-label="Tùy chọn tiến độ"
               >
@@ -310,57 +284,58 @@ export default function App() {
               <input ref={importRef} type="file" accept=".json" className="hidden" onChange={handleImport} />
             </div>
           </div>
-        </header>
+        </div>
+      </header>
 
-        {updateBanner && (
-          <div className="bg-[var(--surface-2)] border-b border-[var(--border)] text-xs font-medium py-2 px-4 flex items-center justify-center gap-3">
-            <span>Đã có bản cập nhật mới.</span>
-            <button
-              onClick={() => updateBanner(true)}
-              className="px-2.5 py-1 rounded-md bg-[var(--primary)] text-white font-semibold inline-flex items-center gap-1 cursor-pointer"
-            >
-              <RefreshCw className="w-3 h-3" /> Tải lại
-            </button>
-          </div>
+      {updateBanner && (
+        <div className="bg-[var(--surface-2)] border-b border-[var(--border)] text-xs font-medium py-2 px-4 flex items-center justify-center gap-3">
+          <span>Đã có bản cập nhật mới.</span>
+          <button
+            onClick={() => updateBanner(true)}
+            className="px-2.5 py-1 rounded-md bg-[var(--primary)] text-white font-semibold inline-flex items-center gap-1 cursor-pointer"
+          >
+            <RefreshCw className="w-3 h-3" /> Tải lại
+          </button>
+        </div>
+      )}
+
+      {/* Spacious Full-Width Workspace */}
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24 md:pb-14">
+        {view === "roadmap" && (
+          <RoadmapView
+            store={store}
+            onToggleLesson={(id, val) =>
+              setStore((s) => ({ ...s, completedLessons: { ...s.completedLessons, [id]: val } }))
+            }
+            onToggleCriteria={(key, val) =>
+              setStore((s) => ({ ...s, completedCriteria: { ...s.completedCriteria, [key]: val } }))
+            }
+            onChangeNote={(stageId, val) =>
+              setStore((s) => ({ ...s, notes: { ...s.notes, [stageId]: val } }))
+            }
+            onNavigate={(targetView) => { setView(targetView); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+          />
         )}
+        {view === "simulator" && <SimulatorView />}
+        {view === "postman" && <PostmanLabView onToast={showToast} />}
+        {view === "products" && <ProductsView />}
+        {view === "hub" && (
+          <HubView
+            store={store}
+            onAnswerQuiz={(idx, opt) =>
+              setStore((s) => ({ ...s, quizAnswers: { ...s.quizAnswers, [idx]: opt } }))
+            }
+            onResetQuiz={() => setStore((s) => ({ ...s, quizAnswers: {} }))}
+            onToggleSaCheck={(idx, val) =>
+              setStore((s) => ({ ...s, saChecks: { ...s.saChecks, [idx]: val } }))
+            }
+            onToast={showToast}
+          />
+        )}
+      </main>
 
-        <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-8 py-6 pb-24 lg:pb-12">
-          {view === "roadmap" && (
-            <RoadmapView
-              store={store}
-              onToggleLesson={(id, val) =>
-                setStore((s) => ({ ...s, completedLessons: { ...s.completedLessons, [id]: val } }))
-              }
-              onToggleCriteria={(key, val) =>
-                setStore((s) => ({ ...s, completedCriteria: { ...s.completedCriteria, [key]: val } }))
-              }
-              onChangeNote={(stageId, val) =>
-                setStore((s) => ({ ...s, notes: { ...s.notes, [stageId]: val } }))
-              }
-              onNavigate={(targetView) => { setView(targetView); window.scrollTo({ top: 0, behavior: "smooth" }); }}
-            />
-          )}
-          {view === "simulator" && <SimulatorView />}
-          {view === "postman" && <PostmanLabView onToast={showToast} />}
-          {view === "products" && <ProductsView />}
-          {view === "hub" && (
-            <HubView
-              store={store}
-              onAnswerQuiz={(idx, opt) =>
-                setStore((s) => ({ ...s, quizAnswers: { ...s.quizAnswers, [idx]: opt } }))
-              }
-              onResetQuiz={() => setStore((s) => ({ ...s, quizAnswers: {} }))}
-              onToggleSaCheck={(idx, val) =>
-                setStore((s) => ({ ...s, saChecks: { ...s.saChecks, [idx]: val } }))
-              }
-              onToast={showToast}
-            />
-          )}
-        </main>
-      </div>
-
-      {/* Mobile Bottom Tab Bar */}
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-md pb-safe">
+      {/* Mobile Native Bottom Tab Bar */}
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-md pb-safe">
         <div className="grid grid-cols-5 px-1 pt-1.5">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
@@ -374,7 +349,7 @@ export default function App() {
                 }`}
               >
                 <Icon className="w-5 h-5" />
-                <span className="text-[11px] mt-0.5 leading-none">{item.short}</span>
+                <span className="text-[11px] mt-0.5 leading-none">{item.short || item.label}</span>
               </button>
             );
           })}
@@ -390,7 +365,7 @@ export default function App() {
       />
 
       {toast && (
-        <div className="fixed bottom-20 lg:bottom-6 right-5 z-50 px-4 py-2.5 rounded-xl bg-[var(--fg)] text-[var(--bg)] text-xs font-semibold shadow-xl">
+        <div className="fixed bottom-20 md:bottom-6 right-5 z-50 px-4 py-2.5 rounded-xl bg-[var(--surface)] text-[var(--fg)] border border-[var(--border-strong)] text-xs font-medium shadow-2xl">
           {toast}
         </div>
       )}

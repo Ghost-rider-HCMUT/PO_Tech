@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Copy, RotateCcw, Search, Target, CheckSquare, BookOpen } from "lucide-react";
 import { PO_QUIZZES, SA_REVIEW_CHECKLIST, GLOSSARY_TERMS } from "../data/roadmapData";
+import RichText from "./RichText";
 
 export default function HubView({ store, onAnswerQuiz, onResetQuiz, onToggleSaCheck, onToast }) {
   const [subTab, setSubTab] = useState("quiz");
@@ -15,13 +16,13 @@ export default function HubView({ store, onAnswerQuiz, onResetQuiz, onToggleSaCh
 
   const copyChecklist = async () => {
     const md =
-      "## Checklist Review Giải pháp Kỹ thuật (Banking Tech PO)\n" +
+      "## Checklist Review Giải pháp (Banking PO)\n" +
       SA_REVIEW_CHECKLIST.map((c) => `- [ ] ${c}`).join("\n");
     try {
       await navigator.clipboard.writeText(md);
-      onToast("Đã copy Checklist Markdown để dán vào Confluence/Jira!");
+      onToast("Đã copy Checklist để dán vào Confluence/Jira.");
     } catch {
-      onToast("Không copy tự động được — hãy kiểm tra quyền clipboard.");
+      onToast("Không copy tự động được.");
     }
   };
 
@@ -35,13 +36,13 @@ export default function HubView({ store, onAnswerQuiz, onResetQuiz, onToggleSaCh
   });
 
   return (
-    <div className="space-y-5">
-      {/* Focused Sub-tabs so each tool gets clean space */}
-      <div className="flex flex-wrap gap-2">
+    <div className="max-w-4xl mx-auto space-y-6">
+      {/* Clean Underline Tabs */}
+      <div className="flex items-center gap-2 border-b border-[var(--border)] overflow-x-auto no-scrollbar">
         {[
           { id: "quiz", label: `Quiz tình huống (${totalCorrect}/${PO_QUIZZES.length})`, icon: Target },
-          { id: "checklist", label: "Checklist Review SA/Dev", icon: CheckSquare },
-          { id: "glossary", label: `Từ điển Bank-Tech (${GLOSSARY_TERMS.length})`, icon: BookOpen }
+          { id: "checklist", label: "Checklist họp SA/Dev", icon: CheckSquare },
+          { id: "glossary", label: `Từ điển (${GLOSSARY_TERMS.length})`, icon: BookOpen }
         ].map((tab) => {
           const Icon = tab.icon;
           const active = subTab === tab.id;
@@ -49,10 +50,10 @@ export default function HubView({ store, onAnswerQuiz, onResetQuiz, onToggleSaCh
             <button
               key={tab.id}
               onClick={() => setSubTab(tab.id)}
-              className={`px-4 py-2.5 rounded-xl border text-sm font-bold inline-flex items-center gap-2 transition cursor-pointer ${
+              className={`px-3.5 py-2.5 text-sm whitespace-nowrap inline-flex items-center gap-2 border-b-2 -mb-px transition cursor-pointer ${
                 active
-                  ? "bg-[var(--primary)] text-white border-[var(--primary)] shadow-sm"
-                  : "bg-[var(--surface)] text-[var(--fg-secondary)] border-[var(--border)] hover:border-[var(--primary)]"
+                  ? "border-[var(--primary)] text-[var(--fg)] font-semibold"
+                  : "border-transparent text-[var(--fg-muted)] hover:text-[var(--fg)] font-medium"
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -62,76 +63,73 @@ export default function HubView({ store, onAnswerQuiz, onResetQuiz, onToggleSaCh
         })}
       </div>
 
-      {/* Sub-tab 1: Focused Quiz */}
+      {/* Sub-tab 1: Quiz */}
       {subTab === "quiz" && (
-        <div className="max-w-3xl rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 shadow-sm space-y-5">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--border)]">
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
-                Câu hỏi {quizIdx + 1} / {PO_QUIZZES.length}
+            <div className="flex items-center gap-3">
+              <span className="text-xs font-semibold text-[var(--primary)]">
+                Câu {quizIdx + 1} / {PO_QUIZZES.length}
               </span>
-              <div className="w-48 h-1.5 rounded-full bg-[var(--surface-2)] mt-1.5 overflow-hidden">
-                <div
-                  className="h-full bg-[var(--primary)] transition-all"
-                  style={{ width: `${((quizIdx + 1) / PO_QUIZZES.length) * 100}%` }}
-                />
+              <div className="w-36 h-1.5 rounded-full bg-[var(--surface-2)] overflow-hidden">
+                <div className="h-full bg-[var(--primary)] transition-all" style={{ width: `${((quizIdx + 1) / PO_QUIZZES.length) * 100}%` }} />
               </div>
             </div>
             <button
-              onClick={() => { onResetQuiz(); setQuizIdx(0); onToast("Đã đặt lại bài kiểm tra!"); }}
-              className="px-3 py-1.5 rounded-xl text-xs font-semibold border border-[var(--border)] text-[var(--fg-muted)] hover:text-[var(--fg)] inline-flex items-center gap-1 cursor-pointer"
+              onClick={() => { onResetQuiz(); setQuizIdx(0); onToast("Đã đặt lại Quiz."); }}
+              className="text-xs font-medium text-[var(--fg-muted)] hover:text-[var(--fg)] inline-flex items-center gap-1 cursor-pointer"
             >
-              <RotateCcw className="w-3.5 h-3.5" /> Làm lại Quiz
+              <RotateCcw className="w-3.5 h-3.5" /> Làm lại
             </button>
           </div>
 
-          <h2 className="text-base sm:text-lg font-semibold leading-relaxed">{q.q}</h2>
+          <h2 className="text-base sm:text-lg font-semibold leading-relaxed text-[var(--fg)]"><RichText text={q.q} /></h2>
 
           <div className="space-y-2.5">
             {q.options.map((opt, idx) => {
-              let cls = "border-[var(--border)] bg-[var(--surface-2)]/70 hover:border-[var(--primary)] hover:bg-[var(--primary-soft)]";
+              let cls = "border-[var(--border)] bg-[var(--bg)]/50 hover:border-[var(--border-strong)]";
               if (answered) {
-                if (idx === q.answer) cls = "border-[var(--success)] bg-[var(--success-soft)] font-semibold";
+                if (idx === q.answer) cls = "border-[var(--success)] bg-[var(--success-soft)] font-medium";
                 else if (idx === picked) cls = "border-[var(--error)] bg-[var(--error-soft)]";
-                else cls = "border-[var(--border)] bg-[var(--surface-2)] opacity-55";
+                else cls = "border-[var(--border)] opacity-50";
               }
               return (
                 <button
                   key={idx}
                   disabled={answered}
                   onClick={() => onAnswerQuiz(quizIdx, idx)}
-                  className={`w-full text-left px-4 py-3.5 rounded-xl border text-sm sm:text-[15px] leading-relaxed transition cursor-pointer disabled:cursor-default ${cls}`}
+                  className={`w-full text-left px-4 py-3.5 rounded-xl border text-[14.5px] leading-relaxed transition cursor-pointer disabled:cursor-default ${cls}`}
                 >
-                  <strong>{String.fromCharCode(65 + idx)}.</strong> {opt}
+                  <span className="font-semibold mr-2">{String.fromCharCode(65 + idx)}.</span>
+                  {opt}
                 </button>
               );
             })}
           </div>
 
           {answered && (
-            <div
-              className={`rounded-xl border-l-3 px-4 py-3.5 text-sm sm:text-[15px] leading-relaxed ${
-                picked === q.answer
-                  ? "border-[var(--success)] bg-[var(--success-soft)]"
-                  : "border-[var(--error)] bg-[var(--error-soft)]"
-              }`}
-            >
-              <strong>{picked === q.answer ? "✓ Chính xác!" : "✗ Chưa đúng — giải thích:"}</strong> {q.explain}
+            <div className={`pl-4 border-l-2 py-0.5 text-[14.5px] leading-relaxed text-[var(--fg-secondary)] ${
+              picked === q.answer ? "border-[var(--success)]" : "border-[var(--error)]"
+            }`}>
+              <strong className={picked === q.answer ? "text-[var(--success)]" : "text-[var(--error)]"}>
+                {picked === q.answer ? "Đúng rồi! " : "Chưa chính xác — "}
+              </strong>
+              {q.explain}
             </div>
           )}
 
-          <div className="flex items-center justify-between pt-3 border-t border-[var(--border)]">
+          <div className="flex items-center justify-between pt-4 border-t border-[var(--border)]">
             <button
               disabled={quizIdx === 0}
               onClick={() => setQuizIdx(quizIdx - 1)}
-              className="px-4 py-2 rounded-xl text-sm font-semibold border border-[var(--border)] bg-[var(--surface-2)] disabled:opacity-40 cursor-pointer"
+              className="px-3.5 py-2 rounded-xl text-sm font-medium border border-[var(--border)] text-[var(--fg-secondary)] disabled:opacity-35 cursor-pointer"
             >
               ← Câu trước
             </button>
             <button
               disabled={quizIdx >= PO_QUIZZES.length - 1}
               onClick={() => setQuizIdx(quizIdx + 1)}
-              className="px-5 py-2 rounded-xl text-sm font-bold bg-[var(--primary)] text-white disabled:opacity-40 cursor-pointer"
+              className="px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--primary)] text-white disabled:opacity-35 cursor-pointer"
             >
               Câu tiếp →
             </button>
@@ -139,43 +137,39 @@ export default function HubView({ store, onAnswerQuiz, onResetQuiz, onToggleSaCh
         </div>
       )}
 
-      {/* Sub-tab 2: Clean SA Review Checklist */}
+      {/* Sub-tab 2: SA Review Checklist */}
       {subTab === "checklist" && (
-        <div className="max-w-3xl rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 shadow-sm space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-xl font-semibold">Checklist 12 điểm Review Giải pháp với SA/Dev</h2>
-              <p className="text-sm text-[var(--fg-muted)] mt-1">
-                Rà soát nhanh trong mọi buổi Grooming / Solution Design trước khi chốt triển khai
-              </p>
+              <h2 className="text-lg font-semibold">12 điểm rà soát khi họp giải pháp với team</h2>
+              <p className="text-sm text-[var(--fg-muted)] m-0">Copy nhanh để gắn vào đầu trang PRD hoặc phiếu Jira</p>
             </div>
             <button
               onClick={copyChecklist}
-              className="px-4 py-2 rounded-xl text-xs font-bold bg-[var(--primary)] text-white inline-flex items-center gap-1.5 hover:opacity-95 cursor-pointer"
+              className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--primary)] text-white inline-flex items-center gap-1.5 hover:opacity-90 cursor-pointer"
             >
               <Copy className="w-3.5 h-3.5" /> Copy Markdown
             </button>
           </div>
 
-          <div className="space-y-2.5">
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] divide-y divide-[var(--border)] overflow-hidden">
             {SA_REVIEW_CHECKLIST.map((item, idx) => {
               const checked = !!store.saChecks[idx];
               return (
                 <label
                   key={idx}
-                  className={`flex items-start gap-3 p-4 rounded-xl border text-[15px] leading-relaxed cursor-pointer transition ${
-                    checked
-                      ? "border-[var(--success)]/50 bg-[var(--success-soft)]"
-                      : "border-[var(--border)] bg-[var(--surface-2)]/70 hover:border-[var(--primary)]"
-                  }`}
+                  className="flex items-start gap-3 p-4 text-[14.5px] leading-relaxed cursor-pointer hover:bg-[var(--surface-2)]/40 transition"
                 >
                   <input
                     type="checkbox"
                     checked={checked}
                     onChange={(e) => onToggleSaCheck(idx, e.target.checked)}
-                    className="w-5 h-5 mt-0.5 accent-[var(--success)] cursor-pointer shrink-0"
+                    className="w-4 h-4 mt-1 accent-[var(--success)] cursor-pointer shrink-0"
                   />
-                  <span className={checked ? "line-through opacity-70" : ""}>{item}</span>
+                  <span className={checked ? "line-through text-[var(--fg-muted)]" : "text-[var(--fg-secondary)]"}>
+                    <RichText text={item} />
+                  </span>
                 </label>
               );
             })}
@@ -183,19 +177,19 @@ export default function HubView({ store, onAnswerQuiz, onResetQuiz, onToggleSaCh
         </div>
       )}
 
-      {/* Sub-tab 3: Clean Glossary */}
+      {/* Sub-tab 3: Glossary */}
       {subTab === "glossary" && (
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-7 shadow-sm space-y-5">
+        <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap gap-1.5">
               {cats.map((c) => (
                 <button
                   key={c}
                   onClick={() => setGlossaryCat(c)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${
                     c === glossaryCat
-                      ? "bg-[var(--primary)] text-white border-[var(--primary)]"
-                      : "bg-[var(--surface-2)] text-[var(--fg-secondary)] border-[var(--border)] hover:border-[var(--primary)]"
+                      ? "bg-[var(--primary-soft)] text-[var(--primary)] font-semibold"
+                      : "bg-[var(--surface)] border border-[var(--border)] text-[var(--fg-muted)] hover:text-[var(--fg)]"
                   }`}
                 >
                   {c}
@@ -203,28 +197,26 @@ export default function HubView({ store, onAnswerQuiz, onResetQuiz, onToggleSaCh
               ))}
             </div>
 
-            <div className="relative w-full sm:w-72">
+            <div className="relative w-full sm:w-64">
               <Search className="w-4 h-4 text-[var(--fg-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={glossaryQuery}
                 onChange={(e) => setGlossaryQuery(e.target.value)}
-                placeholder="Tìm: T24, COB, IDOR, GL, ISO 8583..."
-                className="w-full pl-9 pr-3 py-2 rounded-xl text-sm bg-[var(--surface-2)] border border-[var(--border)] focus:border-[var(--primary)] outline-none"
+                placeholder="Tìm thuật ngữ..."
+                className="w-full pl-9 pr-3 py-1.5 rounded-lg text-sm bg-[var(--surface)] border border-[var(--border)] focus:border-[var(--primary)] outline-none"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {filteredGlossary.map((g) => (
-              <div key={g.term} className="rounded-xl bg-[var(--surface-2)]/70 border border-[var(--border)] p-4">
-                <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <div className="font-semibold text-[15px] text-[var(--primary)]">{g.term}</div>
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--surface)] border border-[var(--border)] text-[var(--fg-muted)] shrink-0">
-                    {g.cat}
-                  </span>
+              <div key={g.term} className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <div className="font-semibold text-[14.5px] text-[var(--fg)]">{g.term}</div>
+                  <span className="text-[11px] text-[var(--fg-muted)] shrink-0">{g.cat}</span>
                 </div>
-                <p className="text-sm text-[var(--fg-secondary)] leading-relaxed m-0">{g.desc}</p>
+                <p className="text-[13.5px] text-[var(--fg-secondary)] leading-relaxed m-0">{g.desc}</p>
               </div>
             ))}
           </div>

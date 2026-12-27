@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Play, Pause, ChevronLeft, ChevronRight, RotateCcw, Star } from "lucide-react";
 import { SIM_SCENARIOS, SIM_SYSTEM_NODES } from "../data/labsData";
+import RichText from "./RichText";
 
 const STATE_BADGE = {
   neutral: "bg-[var(--surface-2)] text-[var(--fg-secondary)] border-[var(--border)]",
@@ -33,9 +34,6 @@ export default function SimulatorView() {
   const packetGroupRef = useRef(null);
   const packetDotRef = useRef(null);
   const packetHaloRef = useRef(null);
-  const labelGroupRef = useRef(null);
-  const labelBgRef = useRef(null);
-  const labelTextRef = useRef(null);
 
   const steps = SIM_SCENARIOS[scenarioIdx][mode];
   const safeStepIdx = Math.min(stepIdx, steps.length - 1);
@@ -65,27 +63,10 @@ export default function SimulatorView() {
     if (!pathEl) return;
 
     const totalLen = pathEl.getTotalLength();
-    const midPt = pathEl.getPointAtLength(totalLen * 0.5);
 
     if (packetDotRef.current) packetDotRef.current.setAttribute("fill", activeColor);
     if (packetHaloRef.current) packetHaloRef.current.setAttribute("fill", activeColor);
     if (packetGroupRef.current) packetGroupRef.current.setAttribute("visibility", "visible");
-
-    const labelText = step.edgeLabel;
-    const textWidth = Math.max(94, labelText.length * 7.2 + 20);
-    const lx = Math.max(10, Math.min(850 - textWidth, midPt.x - textWidth / 2));
-    const ly = Math.max(36, Math.min(332, midPt.y - 28));
-
-    if (labelBgRef.current && labelTextRef.current && labelGroupRef.current) {
-      labelBgRef.current.setAttribute("x", lx);
-      labelBgRef.current.setAttribute("y", ly);
-      labelBgRef.current.setAttribute("width", textWidth);
-      labelBgRef.current.setAttribute("stroke", activeColor);
-      labelTextRef.current.setAttribute("x", lx + textWidth / 2);
-      labelTextRef.current.setAttribute("y", ly + 15);
-      labelTextRef.current.textContent = labelText;
-      labelGroupRef.current.setAttribute("visibility", "visible");
-    }
 
     let rafId;
     let startTs = null;
@@ -206,7 +187,10 @@ export default function SimulatorView() {
             <span className="inline-flex items-center gap-1.5 text-[var(--fg-muted)]"><span className="w-4 h-0.5 bg-[var(--primary)]" />Sync</span>
             <span className="inline-flex items-center gap-1.5 text-[var(--fg-muted)]"><span className="w-4 border-t-2 border-dashed border-[var(--accent)]" />Async</span>
             <span className="inline-flex items-center gap-1.5 text-[var(--fg-muted)]"><span className="w-4 h-0.5 bg-[var(--error)]" />Lỗi</span>
-            <span className={`px-2.5 py-1 rounded-lg font-mono-code font-bold border ${STATE_BADGE[step.stateColor] || STATE_BADGE.neutral}`}>
+            <span className="px-2.5 py-1 rounded-lg font-mono-code font-medium bg-[var(--surface-2)] border border-[var(--border)] text-[var(--fg)]">
+              {step.edgeLabel}
+            </span>
+            <span className={`px-2.5 py-1 rounded-lg font-mono-code font-semibold border ${STATE_BADGE[step.stateColor] || STATE_BADGE.neutral}`}>
               {step.state}
             </span>
           </div>
@@ -308,11 +292,6 @@ export default function SimulatorView() {
               <circle ref={packetHaloRef} r="11" fill="var(--primary)" opacity="0.24" />
               <circle ref={packetDotRef} r="5.5" fill="var(--primary)" stroke="var(--surface)" strokeWidth="1.5" />
             </g>
-
-            <g ref={labelGroupRef} visibility="hidden">
-              <rect ref={labelBgRef} rx="6" height="22" fill="var(--surface)" stroke="var(--primary)" strokeWidth="1.3" />
-              <text ref={labelTextRef} fontSize="12" fontWeight="700" fill="var(--fg)" textAnchor="middle" />
-            </g>
           </svg>
         </div>
 
@@ -368,7 +347,7 @@ export default function SimulatorView() {
           <div className="space-y-2 pt-3 border-t border-[var(--border)]">
             <div className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">2. Kỹ thuật bên dưới (API / DB)</div>
             <div className="text-xs sm:text-sm"><strong className="text-[var(--fg-muted)]">Endpoint:</strong> <code className="font-mono-code break-all">{step.endpoint}</code></div>
-            <div className="text-xs sm:text-sm"><strong className="text-[var(--fg-muted)]">Dữ liệu/DB:</strong> {step.db}</div>
+            <div className="text-xs sm:text-sm"><strong className="text-[var(--fg-muted)]">Dữ liệu/DB:</strong> <RichText text={step.db} /></div>
             <pre className="rounded-xl bg-[var(--code-bg)] text-[var(--code-fg)] p-3.5 text-xs font-mono-code overflow-x-auto whitespace-pre-wrap leading-relaxed">{step.payload}</pre>
           </div>
 
@@ -377,7 +356,7 @@ export default function SimulatorView() {
               <Star className="w-3.5 h-3.5" /> 3. Góc nhìn Tech PO (Cần chốt trong PRD/AC)
             </div>
             <ul className="list-disc pl-4 space-y-1.5 text-sm leading-relaxed">
-              {step.poChecks.map((t, i) => <li key={i}>{t}</li>)}
+              {step.poChecks.map((t, i) => <li key={i}><RichText text={t} /></li>)}
             </ul>
           </div>
         </div>
@@ -417,7 +396,7 @@ export default function SimulatorView() {
               <strong className="text-[var(--fg)]">Giao thức:</strong> <span className="font-mono-code text-xs">{nodeInfo.protocols}</span>
             </p>
             <div className="rounded-xl border-l-3 border-[var(--primary)] bg-[var(--primary-soft)] px-3.5 py-2.5 text-sm leading-relaxed">
-              <strong>Lưu ý cho Tech PO:</strong> {nodeInfo.poTip}
+              <strong>Lưu ý cho Tech PO:</strong> <RichText text={nodeInfo.poTip} />
             </div>
           </div>
         </div>
