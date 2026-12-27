@@ -8,108 +8,108 @@ export default function ProductsView() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h2 className="text-xl font-extrabold tracking-tight">Bản đồ 6 Mảng Sản phẩm Cốt lõi trong Ngân hàng</h2>
-        <p className="text-xs sm:text-sm text-[var(--fg-secondary)] mt-1">
-          Nhấp vào từng dòng sản phẩm để xem hành trình nghiệp vụ, phân bổ hệ thống (BFF – MCS – BPM – T24 – Thẻ), thuật ngữ và top Edge-cases PO hay gặp.
-        </p>
-      </div>
-
-      {/* Product Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {/* Clean Compact Product Selector Bar */}
+      <div className="flex flex-wrap gap-2">
         {BANKING_PRODUCTS.map((p) => {
           const active = p.id === activeId;
           return (
             <button
               key={p.id}
               onClick={() => setActiveId(p.id)}
-              className={`text-left rounded-2xl p-4 border transition cursor-pointer flex flex-col gap-3 ${
+              className={`px-4 py-2.5 rounded-xl border text-sm font-bold transition cursor-pointer inline-flex items-center gap-2 ${
                 active
-                  ? "border-[var(--primary)] bg-[var(--surface)] ring-2 ring-[var(--primary-soft)] shadow-md"
-                  : "border-[var(--border)] bg-[var(--surface)] hover:border-[var(--primary)] hover:-translate-y-0.5 shadow-sm"
+                  ? "border-[var(--primary)] bg-[var(--primary)] text-white shadow-sm"
+                  : "border-[var(--border)] bg-[var(--surface)] text-[var(--fg-secondary)] hover:border-[var(--primary)]"
               }`}
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-2xl">{p.icon}</span>
-                <div className="flex flex-wrap gap-1 justify-end">
-                  {p.systems.map((s) => (
-                    <span key={s} className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[var(--surface-2)] border border-[var(--border)] text-[var(--fg-secondary)]">
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <div className="font-extrabold text-sm sm:text-base">{p.name}</div>
-                <div className="text-xs text-[var(--fg-muted)] mt-1 leading-relaxed">{p.tagline}</div>
-              </div>
+              <span>{p.icon}</span>
+              <span>{p.name}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Active Product Detail */}
-      <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 shadow-md space-y-5">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2.5">
+      {/* Spacious Editorial Product Playbook */}
+      <article className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 shadow-sm space-y-6">
+        <div className="pb-5 border-b border-[var(--border)] flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0 flex-1 space-y-2">
+            <div className="flex items-center gap-3">
               <span className="text-3xl">{product.icon}</span>
-              <h3 className="text-xl font-extrabold">{product.name}</h3>
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">{product.name}</h2>
             </div>
-            <p className="text-sm text-[var(--fg-secondary)] mt-2 max-w-3xl leading-relaxed">{product.summary}</p>
+            <p className="text-[15px] text-[var(--fg-secondary)] max-w-3xl leading-relaxed m-0">
+              {product.summary}
+            </p>
           </div>
+
           <div className="flex flex-wrap gap-1.5">
             {product.systems.map((s) => (
-              <span key={s} className="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--primary-soft)] text-[var(--primary)]">
+              <span key={s} className="px-3 py-1 rounded-full text-xs font-bold bg-[var(--primary-soft)] text-[var(--primary)]">
                 {s}
               </span>
             ))}
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="rounded-xl bg-[var(--surface-2)] border border-[var(--border)] p-4">
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-[var(--primary)] mb-2">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Flow */}
+          <div className="space-y-3">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[var(--primary)]">
               1. Hành trình Nghiệp vụ End-to-End
-            </h4>
-            <ul className="list-disc pl-4 space-y-1.5 text-xs sm:text-sm text-[var(--fg-secondary)] leading-relaxed">
-              {product.businessFlow.map((x, i) => <li key={i}>{x}</li>)}
-            </ul>
-          </div>
-
-          <div className="rounded-xl bg-[var(--surface-2)] border border-[var(--border)] p-4">
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-[var(--primary)] mb-2">
-              2. Mapping lên Hệ thống Bank
-            </h4>
-            <ul className="list-disc pl-4 space-y-1.5 text-xs sm:text-sm text-[var(--fg-secondary)] leading-relaxed">
-              {product.systemMapping.map((x, i) => <li key={i}>{x}</li>)}
-            </ul>
-          </div>
-
-          <div className="rounded-xl bg-[var(--surface-2)] border border-[var(--border)] p-4">
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-[var(--cyan)] mb-2.5">
-              3. Thuật ngữ Nghiệp vụ Cốt lõi
-            </h4>
-            <div className="flex flex-wrap gap-1.5">
-              {product.keyTerms.map((t) => (
-                <span key={t} className="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--cyan-soft)] text-[var(--cyan)]">
-                  {t}
-                </span>
+            </h3>
+            <ol className="space-y-2.5 list-none p-0 m-0">
+              {product.businessFlow.map((step, i) => (
+                <li key={i} className="flex items-start gap-3 p-3.5 rounded-xl bg-[var(--surface-2)]/70 border border-[var(--border)]/70 text-[14.5px] leading-relaxed">
+                  <span className="w-6 h-6 rounded-full bg-[var(--primary)] text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                    {i + 1}
+                  </span>
+                  <span>{step}</span>
+                </li>
               ))}
+            </ol>
+          </div>
+
+          {/* System Mapping */}
+          <div className="space-y-5">
+            <div className="space-y-3">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[var(--primary)]">
+                2. Phân bổ trách nhiệm trên Hệ thống Bank
+              </h3>
+              <ul className="space-y-2.5 list-none p-0 m-0">
+                {product.systemMapping.map((m, i) => (
+                  <li key={i} className="p-3.5 rounded-xl bg-[var(--surface-2)]/70 border border-[var(--border)]/70 text-[14.5px] leading-relaxed">
+                    {m}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="space-y-2.5">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[var(--cyan)]">
+                3. Thuật ngữ Nghiệp vụ Cốt lõi
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {product.keyTerms.map((t) => (
+                  <span key={t} className="px-3 py-1 rounded-full text-xs font-bold bg-[var(--cyan-soft)] text-[var(--cyan)]">
+                    {t}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
-
-          <div className="rounded-xl bg-[var(--warning-soft)] border border-[var(--warning)] p-4">
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-[var(--warning)] mb-2 flex items-center gap-1.5">
-              <AlertTriangle className="w-4 h-4" />
-              4. Top Edge-cases PO hay bị &ldquo;dính đạn&rdquo;
-            </h4>
-            <ul className="list-disc pl-4 space-y-1.5 text-xs sm:text-sm text-[var(--fg)] leading-relaxed">
-              {product.edgeCases.map((x, i) => <li key={i}>{x}</li>)}
-            </ul>
-          </div>
         </div>
-      </div>
+
+        {/* Edge Cases Callout */}
+        <div className="rounded-2xl bg-[var(--warning-soft)] border border-[var(--warning)]/45 p-5 space-y-2.5">
+          <h3 className="text-xs font-extrabold uppercase tracking-wider text-[var(--warning)] flex items-center gap-1.5 m-0">
+            <AlertTriangle className="w-4 h-4" />
+            4. Top Edge-cases PO hay bị &ldquo;dính đạn&rdquo; khi làm sản phẩm này
+          </h3>
+          <ul className="list-disc pl-5 space-y-2 text-sm sm:text-[15px] text-[var(--fg)] leading-relaxed m-0">
+            {product.edgeCases.map((x, i) => <li key={i}>{x}</li>)}
+          </ul>
+        </div>
+      </article>
     </div>
   );
 }
