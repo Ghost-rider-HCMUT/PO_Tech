@@ -23,28 +23,28 @@ export const ROADMAP_STAGES = [
     lessons: [
       {
         id: "s1-l1",
-        title: "1.1 Vì sao App không lấy thẳng dữ liệu từ T24?",
-        duration: "8 phút đọc",
-        tags: ["Timeline", "An ninh Bank", "Luồng đi"],
-        poCore: "Trong ngân hàng, dữ liệu tiền bạc nằm sâu trong lớp bảo vệ trong cùng (T24/Thẻ). App trên điện thoại khách hàng phải đi qua nhiều 'cửa kiểm soát' mới chạm được tới đó — đây là lý do vì sao một tính năng nhìn đơn giản trên màn hình nhưng IT vẫn cần thời gian làm kết nối và xin duyệt an ninh.",
+        title: "1.1 Một tính năng trên App chạy xuyên qua hệ thống như thế nào?",
+        duration: "7 phút đọc",
+        tags: ["Luồng sản phẩm", "BFF – MCS – Core", "Ước lượng công việc"],
+        poCore: "Khi khách hàng bấm 1 nút trên App (như 'Xem số dư' hay 'Thanh toán thẻ'), yêu cầu sẽ đi qua từng lớp xử lý rồi mới trả kết quả lại màn hình. Hiểu đường đi này giúp PO biết tính năng của mình cần phối hợp những team nào, dễ bị nghẽn ở đâu và viết yêu cầu không bị sót bước.",
         translate: [
-          { dev: "Chưa mở Firewall / DMZ", po: "Cửa an ninh giữa hệ thống ngoài và trong chưa được InfoSec duyệt mở → PO nhớ cộng thêm 3–5 ngày vào kế hoạch SIT/UAT!" },
-          { dev: "Phải đi qua BFF rồi mới tới MCS", po: "Không được làm tắt; mỗi lớp làm đúng 1 việc để sau này sửa giao diện App không làm hỏng hệ thống dùng chung." },
-          { dev: "T24 ở vùng Core", po: "Nơi giữ tiền thật của ngân hàng, được bảo vệ nghiêm ngặt nhất và không cho App chạm trực tiếp." }
+          { dev: "App / Frontend", po: "Phần màn hình khách nhìn thấy và bấm vào (iOS, Android, Web) — chịu trách nhiệm hiển thị đẹp và kiểm tra nhập liệu cơ bản." },
+          { dev: "BFF & MCS (Backend)", po: "Phần xử lý logic phía sau: kiểm tra điều kiện nghiệp vụ, điều phối dữ liệu giữa App với các hệ thống lõi ngân hàng." },
+          { dev: "Core (T24 / Thẻ / BPM)", po: "Nơi giữ dữ liệu gốc: số dư tài khoản (T24), thông tin thẻ (CMS) và luồng phê duyệt hồ sơ (BPM)." }
         ],
         visual: {
           type: "flow",
-          title: "Một nút bấm của khách phải đi qua 4 trạm chính",
+          title: "Hành trình của 1 thao tác khách hàng từ màn hình đến hệ thống gốc",
           steps: [
-            { label: "App Khách", sub: "Bấm nút trên màn hình", tone: "primary" },
-            { label: "Cửa an ninh", sub: "Chặn người lạ (DMZ)", tone: "warning" },
-            { label: "BFF & MCS", sub: "Tiếp nhận & điều phối", tone: "cyan" },
-            { label: "T24 / Thẻ", sub: "Trừ tiền & lưu sổ gốc", tone: "success" }
+            { label: "1. Màn hình App", sub: "Khách nhập liệu & bấm nút", tone: "primary" },
+            { label: "2. Lớp BFF", sub: "Gom dữ liệu vừa cho UI", tone: "cyan" },
+            { label: "3. Lớp MCS", sub: "Kiểm tra luật & điều phối", tone: "accent" },
+            { label: "4. T24 / Thẻ / BPM", sub: "Cập nhật tiền & hồ sơ gốc", tone: "success" }
           ]
         },
         prdActions: [
-          "Khi lập kế hoạch dự án mới có kết nối hệ thống mới/đối tác mới, luôn đặt lịch xin duyệt an ninh (InfoSec) sớm ít nhất 1–2 tuần trước ngày UAT.",
-          "Khi Business hỏi 'sao thêm 1 nút mà lâu thế?', bạn giải thích được nút đó phải đi xuyên 4 lớp hệ thống để đảm bảo an toàn tiền cho khách."
+          "Với mỗi tính năng mới, luôn mô tả rõ đủ 3 chặng: Khách thao tác gì trên màn hình → Hệ thống kiểm tra luật gì → Kết quả cập nhật vào đâu và hiển thị lại gì cho khách.",
+          "Khi nhận yêu cầu thay đổi chỉ ở giao diện (sửa chữ, đổi thứ tự hiển thị), biết ngay chỉ cần đội App/BFF làm nhanh mà không phải đụng xuống T24/Thẻ."
         ]
       },
       {
@@ -119,43 +119,43 @@ export const ROADMAP_STAGES = [
       },
       {
         id: "s1-l4",
-        title: "1.4 Bảo vệ khách hàng: Chặn người A xem trộm tiền & thẻ của người B",
+        title: "1.4 Các chốt kiểm tra an toàn sản phẩm PO cần có khi UAT",
         duration: "8 phút đọc",
-        tags: ["Bảo mật", "Rủi ro", "Phân quyền"],
-        poCore: "Với PO ngân hàng, bảo mật không chỉ là chuyện của IT. Chỉ cần thiếu 1 dòng yêu cầu kiểm tra quyền sở hữu trong PRD, kẻ xấu có thể xem trộm sao kê hoặc khóa trộm thẻ của khách hàng khác.",
+        tags: ["Test UAT", "Phân quyền", "Xác thực giao dịch"],
+        poCore: "Với sản phẩm ngân hàng, ngoài việc chạy đúng luồng chính, PO cần kiểm soát 3 điểm an toàn sát sườn với trải nghiệm khách hàng: hết phiên đăng nhập thì sao, khách A có xem nhầm tài khoản khách B không, và giao dịch nào bắt buộc xác thực OTP/Sinh trắc học.",
         translate: [
-          { dev: "JWT / Token hết hạn (401)", po: "Khách để App lâu không dùng → hệ thống tự khóa phiên, yêu cầu đăng nhập lại để giữ an toàn." },
-          { dev: "Check phân quyền chống IDOR (403)", po: "Hệ thống bắt buộc kiểm tra: tài khoản/thẻ đang bấm có ĐÚNG CỦA NGƯỜI ĐANG ĐĂNG NHẬP hay không." },
-          { dev: "Kết nối mTLS với đối tác", po: "Ngân hàng và đối tác (Ví điện tử/NAPAS) kiểm tra 'giấy chứng nhận' của nhau trước khi trao đổi dữ liệu." }
+          { dev: "Token hết hạn (401)", po: "Khách để App lâu không thao tác → App tự mời đăng nhập lại, tránh để người khác cầm điện thoại thao tác tiếp." },
+          { dev: "Lỗi quyền truy cập (403 / IDOR)", po: "Tài khoản hoặc thẻ đang gọi không đúng của người đang đăng nhập → Hệ thống phải chặn và báo lỗi, không trả dữ liệu." },
+          { dev: "Che số thẻ (Masking)", po: "Mọi màn hình lịch sử, biên lai chỉ hiện dạng `4111-****-****-8899`, không bao giờ lộ đủ 16 số thẻ và mã CVV." }
         ],
         visual: {
           type: "compare",
-          title: "Quy tắc bảo mật PO phải kiểm soát khi duyệt yêu cầu",
-          leftTitle: "❌ Sơ hở dễ gây sự cố truyền thông",
+          title: "Checklist test an toàn sản phẩm trước khi Go-live",
+          leftTitle: "❌ Sơ hở dễ lọt khi chỉ test giao diện",
           leftTone: "error",
           leftItems: [
-            "Chỉ ẩn nút trên màn hình App nhưng hệ thống phía sau không chặn.",
-            "Cho hiển thị đầy đủ 16 số thẻ / CVV hoặc lưu vào nhật ký tra cứu.",
-            "Cho phép mở khóa thẻ bằng 1 chạm mà không xác thực OTP/Sinh trắc học."
+            "Chỉ ẩn nút trên màn hình App nhưng khi gọi thẳng API vẫn thao tác được.",
+            "Quên áp ngưỡng bắt buộc sinh trắc học cho giao dịch giá trị cao.",
+            "Cho mở khóa thẻ chỉ bằng 1 chạm mà không xác thực OTP."
           ],
-          rightTitle: "✅ Chuẩn an toàn PO cần ghi rõ trong PRD",
+          rightTitle: "✅ Tiêu chuẩn PO ghi rõ vào User Story & Test UAT",
           rightTone: "success",
           rightItems: [
-            "Hệ thống phía sau BẮT BUỘC kiểm tra chủ sở hữu cho mọi thao tác xem/chuyển tiền/khóa thẻ.",
-            "Che bớt số thẻ (chỉ hiện 4 số đầu & 4 số cuối: 4111-****-****-8899).",
-            "Áp đúng ngưỡng xác thực SmartOTP / Sinh trắc học theo quy định NHNN."
+            "Thử lấy tài khoản test A gọi vào ID tài khoản/thẻ của B trên Postman → phải bị chặn 403.",
+            "Che số thẻ & thông tin nhạy cảm trên mọi màn hình và biên lai gửi khách.",
+            "Phân rõ bước xác thực: Khóa thẻ cần nhanh (1 chạm); Mở thẻ / Chuyển tiền cần SmartOTP hoặc Sinh trắc học."
           ]
         },
         prdActions: [
-          "Ghi thẳng 1 câu vào mục Non-functional Requirements của PRD: 'Mọi API thao tác theo tài khoản/thẻ phải kiểm tra quyền sở hữu theo đúng phiên đăng nhập của khách hàng.'",
-          "Phân biệt rõ độ chặt bảo mật: Khóa thẻ cần nhanh (giảm bước), còn Mở khóa thẻ / Xem số thẻ phải xác thực chặt (OTP/Sinh trắc học)."
+          "Ghi rõ ngay trong Acceptance Criteria của từng tính năng: ngưỡng tiền nào dùng SmartOTP, ngưỡng nào bắt buộc Sinh trắc học.",
+          "Khi UAT bằng Postman, luôn test thêm 1 ca đổi `card_id` / `account_no` sang tài khoản test khác để chắc chắn hệ thống chặn đúng."
         ]
       }
     ],
     doneCriteria: [
-      "Hiểu vì sao dự án ngân hàng cần thời gian mở kết nối an ninh giữa các lớp hệ thống.",
-      "Biết đối chiếu màn hình Figma với dữ liệu IT gửi để phát hiện sớm trường bị thiếu.",
-      "Nhớ 3 nguyên tắc vàng: bảng thông báo lỗi đầy đủ, che thông tin thẻ, và kiểm tra chủ sở hữu."
+      "Nhìn một tính năng trên App, chỉ ra được nó đi qua những lớp nào (App → BFF → MCS → T24 / Thẻ / BPM).",
+      "Biết đối chiếu màn hình Figma với bảng dữ liệu API (Swagger) để phát hiện sớm trường bị thiếu hoặc sai định dạng.",
+      "Biết thiết kế đủ màn hình thông báo lỗi (4xx / 504) và các ca test an toàn cơ bản khi UAT."
     ],
     practice: "Sang tab [Lab Postman], chọn API số 2 (Tra cứu số dư) và bấm thử nút '✗ Xem trộm TK người khác (403)' để thấy hệ thống chặn bảo vệ khách hàng như thế nào."
   },

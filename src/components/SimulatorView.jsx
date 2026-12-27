@@ -234,7 +234,7 @@ export default function SimulatorView() {
             <text x="76" y="28" textAnchor="middle" fontSize="12" fill="var(--fg-muted)" fontWeight="700">Kênh (Client)</text>
 
             <rect x="154" y="10" width="154" height="340" rx="10" fill="none" stroke="var(--border)" strokeDasharray="4 4" />
-            <text x="231" y="28" textAnchor="middle" fontSize="12" fill="var(--fg-muted)" fontWeight="700">DMZ / BFF</text>
+            <text x="231" y="28" textAnchor="middle" fontSize="12" fill="var(--fg-muted)" fontWeight="700">Lớp Giao diện (BFF)</text>
 
             <rect x="320" y="10" width="214" height="340" rx="10" fill="none" stroke="var(--border)" strokeDasharray="4 4" />
             <text x="427" y="28" textAnchor="middle" fontSize="12" fill="var(--fg-muted)" fontWeight="700">Lớp Tích hợp (MCS)</text>
