@@ -35,7 +35,7 @@ export default function ProductsView() {
           <div className="min-w-0 flex-1 space-y-2">
             <div className="flex items-center gap-3">
               <span className="text-3xl">{product.icon}</span>
-              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">{product.name}</h2>
+              <h2 className="text-xl sm:text-2xl font-semibold tracking-tight">{product.name}</h2>
             </div>
             <p className="text-[15px] text-[var(--fg-secondary)] max-w-3xl leading-relaxed m-0">
               {product.summary}
@@ -54,13 +54,13 @@ export default function ProductsView() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Flow */}
           <div className="space-y-3">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[var(--primary)]">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
               1. Hành trình Nghiệp vụ End-to-End
             </h3>
             <ol className="space-y-2.5 list-none p-0 m-0">
               {product.businessFlow.map((step, i) => (
                 <li key={i} className="flex items-start gap-3 p-3.5 rounded-xl bg-[var(--surface-2)]/70 border border-[var(--border)]/70 text-[14.5px] leading-relaxed">
-                  <span className="w-6 h-6 rounded-full bg-[var(--primary)] text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-6 h-6 rounded-full bg-[var(--primary)] text-white text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">
                     {i + 1}
                   </span>
                   <span>{step}</span>
@@ -72,7 +72,7 @@ export default function ProductsView() {
           {/* System Mapping */}
           <div className="space-y-5">
             <div className="space-y-3">
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[var(--primary)]">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
                 2. Phân bổ trách nhiệm trên Hệ thống Bank
               </h3>
               <ul className="space-y-2.5 list-none p-0 m-0">
@@ -85,7 +85,7 @@ export default function ProductsView() {
             </div>
 
             <div className="space-y-2.5">
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[var(--cyan)]">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--cyan)]">
                 3. Thuật ngữ Nghiệp vụ Cốt lõi
               </h3>
               <div className="flex flex-wrap gap-2">
@@ -101,7 +101,7 @@ export default function ProductsView() {
 
         {/* Edge Cases Callout */}
         <div className="rounded-2xl bg-[var(--warning-soft)] border border-[var(--warning)]/45 p-5 space-y-2.5">
-          <h3 className="text-xs font-extrabold uppercase tracking-wider text-[var(--warning)] flex items-center gap-1.5 m-0">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--warning)] flex items-center gap-1.5 m-0">
             <AlertTriangle className="w-4 h-4" />
             4. Top Edge-cases PO hay bị &ldquo;dính đạn&rdquo; khi làm sản phẩm này
           </h3>

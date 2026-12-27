@@ -263,7 +263,7 @@ export default function SimulatorView() {
                 <g key={n.key} className="node-box" transform={`translate(${n.x}, ${n.y})`} onClick={() => setSelectedNode(n.key)}>
                   <rect x="-4" y="-4" width={n.w + 8} height={n.h + 8} rx="14" fill="none" stroke={activeColor} strokeWidth="2.5" opacity={step.to === n.key ? 1 : 0} className={step.to === n.key ? "active-glow" : ""} />
                   <rect width={n.w} height={n.h} rx="10" fill="var(--surface)" stroke={st.stroke} strokeWidth={st.width} />
-                  <text x={n.w / 2} y="28" textAnchor="middle" fontSize="13" fontWeight="800" fill="var(--fg)">{n.title}</text>
+                  <text x={n.w / 2} y="28" textAnchor="middle" fontSize="13" fontWeight="600" fill="var(--fg)">{n.title}</text>
                   <text x={n.w / 2} y="46" textAnchor="middle" fontSize="12" fill="var(--fg-muted)">{n.sub}</text>
                   {n.sub2 && <text x={n.w / 2} y="63" textAnchor="middle" fontSize="12" fill="var(--fg-muted)">{n.sub2}</text>}
                   <rect x="14" y={n.h - 26} width={n.w - 28} height="18" rx="5" fill="var(--surface-2)" />
@@ -275,7 +275,7 @@ export default function SimulatorView() {
             <g className="node-box" transform="translate(338, 122)" onClick={() => setSelectedNode("mcs")}>
               <rect x="-4" y="-4" width="186" height="130" rx="14" fill="none" stroke={activeColor} strokeWidth="2.5" opacity={step.to === "mcs" ? 1 : 0} className={step.to === "mcs" ? "active-glow" : ""} />
               <rect width="178" height="122" rx="10" fill="var(--surface)" stroke={nodeStroke("mcs").stroke} strokeWidth={nodeStroke("mcs").width} />
-              <text x="89" y="26" textAnchor="middle" fontSize="13" fontWeight="800" fill="var(--fg)">MCS Tích hợp</text>
+              <text x="89" y="26" textAnchor="middle" fontSize="13" fontWeight="600" fill="var(--fg)">MCS Tích hợp</text>
               <text x="89" y="44" textAnchor="middle" fontSize="12" fill="var(--fg-muted)">Orchestrator &amp; Adapter</text>
               <line x1="14" y1="56" x2="164" y2="56" stroke="var(--border)" />
               <text x="89" y="74" textAnchor="middle" fontSize="12" fill="var(--fg-muted)">Idempotency · Saga</text>
@@ -297,7 +297,7 @@ export default function SimulatorView() {
                 <g key={c.key} className="node-box" transform={`translate(576, ${c.y})`} onClick={() => setSelectedNode(c.key)}>
                   <rect x="-4" y="-4" width="262" height="90" rx="14" fill="none" stroke={activeColor} strokeWidth="2.5" opacity={step.to === c.key ? 1 : 0} className={step.to === c.key ? "active-glow" : ""} />
                   <rect width="254" height="82" rx="10" fill="var(--surface)" stroke={st.stroke} strokeWidth={st.width} />
-                  <text x="16" y="26" fontSize="13" fontWeight="800" fill="var(--fg)">{c.title}</text>
+                  <text x="16" y="26" fontSize="13" fontWeight="600" fill="var(--fg)">{c.title}</text>
                   <text x="16" y="45" fontSize="12" fill="var(--fg-muted)">{c.sub}</text>
                   <text x="16" y="66" fontSize="12" fontWeight="600" fill={c.footColor}>{c.foot}</text>
                 </g>
@@ -357,23 +357,23 @@ export default function SimulatorView() {
                 {step.badge}
               </span>
             </div>
-            <h2 className="text-lg sm:text-xl font-extrabold mt-2.5 leading-snug">{step.title}</h2>
+            <h2 className="text-lg sm:text-xl font-semibold mt-2.5 leading-snug">{step.title}</h2>
           </div>
 
           <div className="space-y-1.5">
-            <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--primary)]">1. Nghiệp vụ đang chạy</div>
+            <div className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">1. Nghiệp vụ đang chạy</div>
             <p className="text-[15px] text-[var(--fg-secondary)] whitespace-pre-line leading-relaxed m-0">{step.business}</p>
           </div>
 
           <div className="space-y-2 pt-3 border-t border-[var(--border)]">
-            <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--primary)]">2. Kỹ thuật bên dưới (API / DB)</div>
+            <div className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">2. Kỹ thuật bên dưới (API / DB)</div>
             <div className="text-xs sm:text-sm"><strong className="text-[var(--fg-muted)]">Endpoint:</strong> <code className="font-mono-code break-all">{step.endpoint}</code></div>
             <div className="text-xs sm:text-sm"><strong className="text-[var(--fg-muted)]">Dữ liệu/DB:</strong> {step.db}</div>
             <pre className="rounded-xl bg-[var(--code-bg)] text-[var(--code-fg)] p-3.5 text-xs font-mono-code overflow-x-auto whitespace-pre-wrap leading-relaxed">{step.payload}</pre>
           </div>
 
           <div className="rounded-xl border border-[var(--primary)]/40 bg-[var(--primary-soft)] p-4 space-y-1.5">
-            <div className="text-xs font-extrabold uppercase text-[var(--primary)] flex items-center gap-1.5">
+            <div className="text-xs font-semibold uppercase text-[var(--primary)] flex items-center gap-1.5">
               <Star className="w-3.5 h-3.5" /> 3. Góc nhìn Tech PO (Cần chốt trong PRD/AC)
             </div>
             <ul className="list-disc pl-4 space-y-1.5 text-sm leading-relaxed">
@@ -385,7 +385,7 @@ export default function SimulatorView() {
         {/* System Component Handbook */}
         <div className="lg:col-span-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 shadow-sm space-y-4">
           <div>
-            <h3 className="text-base font-extrabold">Sổ tay Thành phần Hệ thống</h3>
+            <h3 className="text-base font-semibold">Sổ tay Thành phần Hệ thống</h3>
             <p className="text-xs text-[var(--fg-muted)] mt-0.5">Bấm vào từng khối trên sơ đồ hoặc chọn nhanh bên dưới</p>
           </div>
 
@@ -406,7 +406,7 @@ export default function SimulatorView() {
           </div>
 
           <div className="space-y-3 pt-2 border-t border-[var(--border)] text-sm">
-            <div className="font-extrabold text-base">{nodeInfo.name}</div>
+            <div className="font-semibold text-base">{nodeInfo.name}</div>
             <p className="text-[var(--fg-secondary)] leading-relaxed m-0">
               <strong className="text-[var(--fg)]">Vai trò:</strong> {nodeInfo.role}
             </p>

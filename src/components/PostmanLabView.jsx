@@ -70,7 +70,7 @@ export default function PostmanLabView({ onToast }) {
                   : "border-[var(--border)] bg-[var(--surface)] text-[var(--fg-secondary)] hover:border-[var(--primary)]"
               }`}
             >
-              <span className={`px-1.5 py-0.5 rounded text-[11px] font-mono-code font-extrabold ${METHOD_STYLE[item.method]}`}>
+              <span className={`px-1.5 py-0.5 rounded text-[11px] font-mono-code font-semibold ${METHOD_STYLE[item.method]}`}>
                 {item.method}
               </span>
               <span>{item.name}</span>
@@ -95,7 +95,7 @@ export default function PostmanLabView({ onToast }) {
         <div className="lg:col-span-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 shadow-sm space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
-              <h2 className="text-lg font-extrabold">{ep.name}</h2>
+              <h2 className="text-lg font-semibold">{ep.name}</h2>
               <p className="text-sm text-[var(--fg-secondary)] mt-1 leading-relaxed">{ep.desc}</p>
             </div>
             <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--cyan-soft)] text-[var(--cyan)] shrink-0">
@@ -106,7 +106,7 @@ export default function PostmanLabView({ onToast }) {
           {/* URL Bar */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-2 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
             <div className="flex items-center gap-2 flex-1 min-w-0">
-              <span className={`px-2 py-1 rounded-lg text-xs font-mono-code font-extrabold shrink-0 ${METHOD_STYLE[ep.method]}`}>
+              <span className={`px-2 py-1 rounded-lg text-xs font-mono-code font-semibold shrink-0 ${METHOD_STYLE[ep.method]}`}>
                 {ep.method}
               </span>
               <input
@@ -142,7 +142,7 @@ export default function PostmanLabView({ onToast }) {
 
           {/* Headers */}
           <div className="space-y-2.5 pt-2 border-t border-[var(--border)]">
-            <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--fg-muted)]">Headers</div>
+            <div className="text-xs font-semibold uppercase tracking-wider text-[var(--fg-muted)]">Headers</div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <label className="block text-[11px] font-mono-code text-[var(--fg-muted)] mb-1">Authorization</label>
@@ -182,7 +182,7 @@ export default function PostmanLabView({ onToast }) {
 
           {/* JSON Body */}
           <div className="space-y-1.5">
-            <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--fg-muted)]">Request Body (JSON)</div>
+            <div className="text-xs font-semibold uppercase tracking-wider text-[var(--fg-muted)]">Request Body (JSON)</div>
             <textarea
               value={bodyText}
               onChange={(e) => setBodyText(e.target.value)}
@@ -198,7 +198,7 @@ export default function PostmanLabView({ onToast }) {
         <div className="lg:col-span-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 shadow-sm space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-extrabold text-base">Response từ Server</span>
+              <span className="font-semibold text-base">Response từ Server</span>
               {response ? (
                 <>
                   <span className={`px-2.5 py-0.5 rounded-full text-xs font-mono-code font-bold ${
@@ -230,7 +230,7 @@ export default function PostmanLabView({ onToast }) {
           </pre>
 
           <div className="rounded-xl border border-[var(--primary)]/35 bg-[var(--primary-soft)] p-4 text-sm leading-relaxed">
-            <div className="font-extrabold text-xs uppercase tracking-wider text-[var(--primary)] mb-1">
+            <div className="font-semibold text-xs uppercase tracking-wider text-[var(--primary)] mb-1">
               {response ? "Giải thích cho Technical PO" : "Gợi ý thử nghiệm ngay"}
             </div>
             <p className="m-0 text-[var(--fg)]">

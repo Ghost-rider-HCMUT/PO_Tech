@@ -23,7 +23,7 @@ export default function PwaInstallModal({ open, onClose, deferredPrompt, onNativ
               className="w-11 h-11 rounded-xl shadow-md border border-[var(--border)]"
             />
             <div>
-              <h3 className="font-extrabold text-base leading-tight">Cài đặt BankTech PO về máy</h3>
+              <h3 className="font-semibold text-base leading-tight">Cài đặt BankTech PO về máy</h3>
               <p className="text-xs text-[var(--fg-muted)] mt-0.5">
                 PWA (Progressive Web App) · Icon ngoài màn hình · Học Offline 100%
               </p>

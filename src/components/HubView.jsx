@@ -67,7 +67,7 @@ export default function HubView({ store, onAnswerQuiz, onResetQuiz, onToggleSaCh
         <div className="max-w-3xl rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 shadow-sm space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--border)]">
             <div>
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[var(--primary)]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
                 Câu hỏi {quizIdx + 1} / {PO_QUIZZES.length}
               </span>
               <div className="w-48 h-1.5 rounded-full bg-[var(--surface-2)] mt-1.5 overflow-hidden">
@@ -85,7 +85,7 @@ export default function HubView({ store, onAnswerQuiz, onResetQuiz, onToggleSaCh
             </button>
           </div>
 
-          <h2 className="text-base sm:text-lg font-extrabold leading-relaxed">{q.q}</h2>
+          <h2 className="text-base sm:text-lg font-semibold leading-relaxed">{q.q}</h2>
 
           <div className="space-y-2.5">
             {q.options.map((opt, idx) => {
@@ -144,7 +144,7 @@ export default function HubView({ store, onAnswerQuiz, onResetQuiz, onToggleSaCh
         <div className="max-w-3xl rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 shadow-sm space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
             <div>
-              <h2 className="text-xl font-extrabold">Checklist 12 điểm Review Giải pháp với SA/Dev</h2>
+              <h2 className="text-xl font-semibold">Checklist 12 điểm Review Giải pháp với SA/Dev</h2>
               <p className="text-sm text-[var(--fg-muted)] mt-1">
                 Rà soát nhanh trong mọi buổi Grooming / Solution Design trước khi chốt triển khai
               </p>
@@ -219,7 +219,7 @@ export default function HubView({ store, onAnswerQuiz, onResetQuiz, onToggleSaCh
             {filteredGlossary.map((g) => (
               <div key={g.term} className="rounded-xl bg-[var(--surface-2)]/70 border border-[var(--border)] p-4">
                 <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <div className="font-extrabold text-[15px] text-[var(--primary)]">{g.term}</div>
+                  <div className="font-semibold text-[15px] text-[var(--primary)]">{g.term}</div>
                   <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--surface)] border border-[var(--border)] text-[var(--fg-muted)] shrink-0">
                     {g.cat}
                   </span>
