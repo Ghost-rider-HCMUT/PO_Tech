@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #eef2f9;
+  --code-bg: #0b1120;
+  --code-fg: #e2e8f0;
+  --fg: #0f172a;
+  --fg-secondary: #475569;
+  --fg-muted: #64748b;
+  --border: #dce3f0;
+  --border-strong: #c2cde2;
+  --primary: #2563eb;
+  --primary-soft: rgba(37, 99, 235, 0.11);
+  --accent: #7c3aed;
+  --accent-soft: rgba(124, 58, 237, 0.11);
+  --success: #059669;
+  --success-soft: rgba(5, 150, 105, 0.11);
+  --warning: #d97706;
+  --warning-soft: rgba(217, 119, 6, 0.12);
+  --error: #dc2626;
+  --error-soft: rgba(220, 38, 38, 0.11);
+  --cyan: #0891b2;
+  --cyan-soft: rgba(8, 145, 178, 0.11);
+}
+
+[data-theme="dark"] {
+  --bg: #080d1a;
+  --surface: #0f172a;
+  --surface-2: #162036;
+  --code-bg: #050914;
+  --code-fg: #dbeafe;
+  --fg: #f1f5f9;
+  --fg-secondary: #cbd5e1;
+  --fg-muted: #94a3b8;
+  --border: #1e2d4a;
+  --border-strong: #2d4269;
+  --primary: #3b82f6;
+  --primary-soft: rgba(59, 130, 246, 0.17);
+  --accent: #a78bfa;
+  --accent-soft: rgba(167, 139, 250, 0.16);
+  --success: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.16);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.17);
+  --error: #ef4444;
+  --error-soft: rgba(239, 68, 68, 0.17);
+  --cyan: #22d3ee;
+  --cyan-soft: rgba(34, 211, 238, 0.15);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.hero-bg {
+  background:
+    radial-gradient(880px 300px at 90% -20%, rgba(59, 130, 246, 0.22), transparent 65%),
+    radial-gradient(620px 260px at 8% 110%, rgba(124, 58, 237, 0.16), transparent 60%),
+    var(--surface);
+}
+
+.node-box {
+  cursor: pointer;
+  transition: filter 160ms ease;
+}
+.node-box:hover {
+  filter: brightness(1.07);
+}
+.edge-path {
+  transition: stroke 180ms ease, stroke-width 180ms ease, opacity 180ms ease;
+}
+
+@keyframes pulseRing {
+  0% { opacity: 0.85; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+
+.active-glow {
+  animation: pulseRing 1.35s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
