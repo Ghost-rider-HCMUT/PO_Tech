@@ -5,65 +5,64 @@ import {
   Clock,
   ArrowRight,
   ArrowLeft,
-  Lightbulb,
   ClipboardCheck,
   NotebookPen,
   ExternalLink,
-  Landmark,
-  MessageSquareText,
-  Sparkles
+  Compass,
+  Languages,
+  FileCheck2
 } from "lucide-react";
 import { ROADMAP_STAGES } from "../data/roadmapData";
 
 const STAGE_SHORT = [
-  "API & Web",
-  "Postman & SQL",
-  "Kiến trúc Bank",
+  "Hiểu IT cơ bản",
+  "Test & Vẽ luồng",
+  "5 Hệ thống Bank",
   "Sản phẩm Bank",
-  "AI Tech PO"
+  "PO thời đại AI"
 ];
 
 const STAGE_LAB_LINK = {
-  "stage-1": { view: "postman", label: "Thực hành ngay tại Lab Postman" },
-  "stage-2": { view: "postman", label: "Mở Lab Postman & Test Edge-case" },
-  "stage-3": { view: "simulator", label: "Xem mô phỏng luồng BFF – MCS – T24 – Thẻ" },
+  "stage-1": { view: "postman", label: "Mở Lab Postman thử nghiệm ngay" },
+  "stage-2": { view: "postman", label: "Thực hành săn lỗi tại Lab Postman" },
+  "stage-3": { view: "simulator", label: "Xem sơ đồ chạy 5 hệ thống Bank" },
   "stage-4": { view: "products", label: "Mở Bản đồ 6 Sản phẩm Ngân hàng" },
-  "stage-5": { view: "hub", label: "Làm bài Quiz 10 câu kiểm tra năng lực" }
+  "stage-5": { view: "hub", label: "Làm 10 câu Quiz kiểm tra thực chiến" }
 };
 
 const TONE_MAP = {
   primary: {
-    border: "border-[var(--primary)]/40",
+    border: "border-[var(--primary)]/35",
     bg: "bg-[var(--primary-soft)]",
     text: "text-[var(--primary)]",
     badge: "bg-[var(--primary)] text-white"
   },
   success: {
-    border: "border-[var(--success)]/40",
+    border: "border-[var(--success)]/35",
     bg: "bg-[var(--success-soft)]",
     text: "text-[var(--success)]",
     badge: "bg-[var(--success)] text-white"
   },
   warning: {
-    border: "border-[var(--warning)]/45",
+    border: "border-[var(--warning)]/40",
     bg: "bg-[var(--warning-soft)]",
     text: "text-[var(--warning)]",
     badge: "bg-[var(--warning)] text-white"
   },
   error: {
-    border: "border-[var(--error)]/45",
+    border: "border-[var(--error)]/40",
     bg: "bg-[var(--error-soft)]",
     text: "text-[var(--error)]",
     badge: "bg-[var(--error)] text-white"
   },
   accent: {
-    border: "border-[var(--accent)]/40",
+    border: "border-[var(--accent)]/35",
     bg: "bg-[var(--accent-soft)]",
     text: "text-[var(--accent)]",
     badge: "bg-[var(--accent)] text-white"
   },
   cyan: {
-    border: "border-[var(--cyan)]/40",
+    border: "border-[var(--cyan)]/35",
     bg: "bg-[var(--cyan-soft)]",
     text: "text-[var(--cyan)]",
     badge: "bg-[var(--cyan)] text-white"
@@ -74,27 +73,32 @@ function VisualBlock({ visual }) {
   if (!visual) return null;
 
   if (visual.type === "flow") {
+    const colClass =
+      visual.steps.length <= 4 ? "sm:grid-cols-2 xl:grid-cols-4" : "sm:grid-cols-2 xl:grid-cols-5";
     return (
-      <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)]/60 p-4 sm:p-5 space-y-3.5">
+      <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)]/55 p-4 sm:p-5 space-y-3.5">
         <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--fg-muted)]">
           {visual.title}
         </div>
-        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
+        <div className={`grid grid-cols-1 ${colClass} gap-3`}>
           {visual.steps.map((st, idx) => {
             const tone = TONE_MAP[st.tone] || TONE_MAP.primary;
             return (
-              <React.Fragment key={idx}>
-                <div className={`flex-1 min-w-[110px] rounded-xl border ${tone.border} ${tone.bg} px-3.5 py-3 text-center`}>
-                  <div className={`font-extrabold text-sm leading-tight ${tone.text}`}>{st.label}</div>
-                  <div className="text-xs text-[var(--fg-secondary)] mt-1 leading-snug">{st.sub}</div>
+              <div
+                key={idx}
+                className={`relative rounded-xl border ${tone.border} ${tone.bg} p-3.5 flex flex-col justify-between gap-1.5`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className={`w-6 h-6 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 ${tone.badge}`}>
+                    {idx + 1}
+                  </span>
+                  {idx < visual.steps.length - 1 && (
+                    <span className="text-xs font-bold text-[var(--fg-muted)]">Bước tiếp →</span>
+                  )}
                 </div>
-                {idx < visual.steps.length - 1 && (
-                  <div className="flex items-center justify-center text-[var(--fg-muted)] font-bold text-sm shrink-0">
-                    <span className="hidden sm:inline">→</span>
-                    <span className="sm:hidden">↓</span>
-                  </div>
-                )}
-              </React.Fragment>
+                <div className={`font-extrabold text-sm leading-snug mt-1 ${tone.text}`}>{st.label}</div>
+                <div className="text-xs text-[var(--fg-secondary)] leading-relaxed">{st.sub}</div>
+              </div>
             );
           })}
         </div>
@@ -113,7 +117,7 @@ function VisualBlock({ visual }) {
           {visual.items.map((item, idx) => {
             const tone = TONE_MAP[item.tone] || TONE_MAP.primary;
             return (
-              <div key={idx} className={`rounded-2xl border ${tone.border} bg-[var(--surface-2)]/60 p-4 space-y-2`}>
+              <div key={idx} className={`rounded-2xl border ${tone.border} bg-[var(--surface-2)]/55 p-4 space-y-2`}>
                 <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${tone.badge}`}>
                   {item.badge}
                 </span>
@@ -348,7 +352,7 @@ export default function RoadmapView({
           </div>
         </aside>
 
-        {/* Right: Easy-to-Understand Visual Lesson Reader */}
+        {/* Right: PO-First Lesson Reader */}
         <section className="lg:col-span-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-8 shadow-sm">
           {!isCheckpoint && lesson ? (
             <div className="space-y-6">
@@ -382,62 +386,60 @@ export default function RoadmapView({
                 </h2>
               </div>
 
-              {/* 1. TL;DR 5-Second Summary */}
+              {/* 1. PO Core Understanding */}
               <div className="rounded-2xl border border-[var(--primary)]/35 bg-[var(--primary-soft)] p-4 sm:p-5 flex items-start gap-3">
-                <Sparkles className="w-5 h-5 text-[var(--primary)] shrink-0 mt-0.5" />
+                <Compass className="w-5 h-5 text-[var(--primary)] shrink-0 mt-0.5" />
                 <div>
                   <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--primary)] mb-1">
-                    Hiểu cốt lõi trong 5 giây
+                    Góc nhìn PO: Tại sao bạn cần biết điều này?
                   </div>
-                  <p className="text-[15.5px] font-semibold leading-relaxed text-[var(--fg)] m-0">
-                    {lesson.tldr}
+                  <p className="text-[15.5px] leading-relaxed text-[var(--fg)] m-0">
+                    {lesson.poCore}
                   </p>
                 </div>
               </div>
 
-              {/* 2. Everyday Analogy */}
-              {lesson.analogy && (
-                <div className="rounded-2xl border border-[var(--warning)]/35 bg-[var(--warning-soft)] p-4 sm:p-5 flex items-start gap-3">
-                  <Lightbulb className="w-5 h-5 text-[var(--warning)] shrink-0 mt-0.5" />
-                  <div className="space-y-1.5">
-                    <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--warning)]">
-                      {lesson.analogy.title}
-                    </div>
-                    <p className="text-[15px] whitespace-pre-line leading-relaxed text-[var(--fg)] m-0">
-                      {lesson.analogy.text}
-                    </p>
+              {/* 2. IT-to-PO Translator Table */}
+              {lesson.translate?.length > 0 && (
+                <div className="space-y-3">
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--fg-muted)] flex items-center gap-1.5">
+                    <Languages className="w-4 h-4 text-[var(--warning)]" />
+                    Khi họp nghe IT nói từ này → Dịch sang tiếng PO
+                  </div>
+                  <div className="space-y-2.5">
+                    {lesson.translate.map((row, i) => (
+                      <div
+                        key={i}
+                        className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/60 p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-start"
+                      >
+                        <div className="sm:col-span-4">
+                          <span className="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-[var(--warning-soft)] text-[var(--warning)] border border-[var(--warning)]/30">
+                            IT nói: {row.dev}
+                          </span>
+                        </div>
+                        <div className="sm:col-span-8 text-sm sm:text-[15px] leading-relaxed text-[var(--fg)]">
+                          <strong className="text-[var(--primary)]">PO hiểu: </strong>
+                          {row.po}
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
               )}
 
-              {/* 3. Visual Diagram / Comparison / Annotated Code Block */}
+              {/* 3. Clean Visual Diagram / Comparison / Sample */}
               <VisualBlock visual={lesson.visual} />
 
-              {/* 4. Real Banking Example */}
-              {lesson.bankExample && (
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)]/70 p-4 sm:p-5 flex items-start gap-3">
-                  <Landmark className="w-5 h-5 text-[var(--cyan)] shrink-0 mt-0.5" />
-                  <div className="space-y-1">
-                    <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--cyan)]">
-                      Ví dụ thực tế tại Ngân hàng
-                    </div>
-                    <p className="text-[15px] leading-relaxed text-[var(--fg-secondary)] m-0">
-                      {lesson.bankExample}
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {/* 5. Ready-to-Ask PO Questions */}
-              {lesson.poQuestions?.length > 0 && (
+              {/* 4. Actionable PRD & Meeting Notes */}
+              {lesson.prdActions?.length > 0 && (
                 <div className="rounded-2xl border border-[var(--success)]/35 bg-[var(--success-soft)] p-4 sm:p-5 space-y-2.5">
                   <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--success)] flex items-center gap-1.5">
-                    <MessageSquareText className="w-4 h-4" />
-                    Câu hỏi PO mang thẳng vào họp với SA / Dev
+                    <FileCheck2 className="w-4 h-4" />
+                    Việc cụ thể PO cần ghi vào PRD / Lưu ý khi họp
                   </div>
                   <ul className="list-disc pl-5 space-y-2 text-[14.5px] leading-relaxed text-[var(--fg)] m-0">
-                    {lesson.poQuestions.map((q, i) => (
-                      <li key={i}>&ldquo;{q}&rdquo;</li>
+                    {lesson.prdActions.map((act, i) => (
+                      <li key={i}>{act}</li>
                     ))}
                   </ul>
                 </div>
@@ -447,7 +449,7 @@ export default function RoadmapView({
               {labLink && (
                 <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4 flex flex-wrap items-center justify-between gap-3">
                   <div className="text-sm text-[var(--fg-secondary)]">
-                    <strong>Muốn thấy tận mắt?</strong> Chuyển sang phòng thực hành tương tác cho chủ đề này.
+                    <strong>Muốn bấm thử cho nhớ?</strong> Chuyển nhanh sang phần thực hành trực quan.
                   </div>
                   <button
                     onClick={() => onNavigate(labLink.view)}
