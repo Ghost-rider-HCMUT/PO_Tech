@@ -8,7 +8,10 @@ import {
   Lightbulb,
   ClipboardCheck,
   NotebookPen,
-  ExternalLink
+  ExternalLink,
+  Landmark,
+  MessageSquareText,
+  Sparkles
 } from "lucide-react";
 import { ROADMAP_STAGES } from "../data/roadmapData";
 
@@ -28,6 +31,152 @@ const STAGE_LAB_LINK = {
   "stage-5": { view: "hub", label: "Làm bài Quiz 10 câu kiểm tra năng lực" }
 };
 
+const TONE_MAP = {
+  primary: {
+    border: "border-[var(--primary)]/40",
+    bg: "bg-[var(--primary-soft)]",
+    text: "text-[var(--primary)]",
+    badge: "bg-[var(--primary)] text-white"
+  },
+  success: {
+    border: "border-[var(--success)]/40",
+    bg: "bg-[var(--success-soft)]",
+    text: "text-[var(--success)]",
+    badge: "bg-[var(--success)] text-white"
+  },
+  warning: {
+    border: "border-[var(--warning)]/45",
+    bg: "bg-[var(--warning-soft)]",
+    text: "text-[var(--warning)]",
+    badge: "bg-[var(--warning)] text-white"
+  },
+  error: {
+    border: "border-[var(--error)]/45",
+    bg: "bg-[var(--error-soft)]",
+    text: "text-[var(--error)]",
+    badge: "bg-[var(--error)] text-white"
+  },
+  accent: {
+    border: "border-[var(--accent)]/40",
+    bg: "bg-[var(--accent-soft)]",
+    text: "text-[var(--accent)]",
+    badge: "bg-[var(--accent)] text-white"
+  },
+  cyan: {
+    border: "border-[var(--cyan)]/40",
+    bg: "bg-[var(--cyan-soft)]",
+    text: "text-[var(--cyan)]",
+    badge: "bg-[var(--cyan)] text-white"
+  }
+};
+
+function VisualBlock({ visual }) {
+  if (!visual) return null;
+
+  if (visual.type === "flow") {
+    return (
+      <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)]/60 p-4 sm:p-5 space-y-3.5">
+        <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--fg-muted)]">
+          {visual.title}
+        </div>
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
+          {visual.steps.map((st, idx) => {
+            const tone = TONE_MAP[st.tone] || TONE_MAP.primary;
+            return (
+              <React.Fragment key={idx}>
+                <div className={`flex-1 min-w-[110px] rounded-xl border ${tone.border} ${tone.bg} px-3.5 py-3 text-center`}>
+                  <div className={`font-extrabold text-sm leading-tight ${tone.text}`}>{st.label}</div>
+                  <div className="text-xs text-[var(--fg-secondary)] mt-1 leading-snug">{st.sub}</div>
+                </div>
+                {idx < visual.steps.length - 1 && (
+                  <div className="flex items-center justify-center text-[var(--fg-muted)] font-bold text-sm shrink-0">
+                    <span className="hidden sm:inline">→</span>
+                    <span className="sm:hidden">↓</span>
+                  </div>
+                )}
+              </React.Fragment>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  if (visual.type === "grid") {
+    const cols = visual.items.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2";
+    return (
+      <div className="space-y-3">
+        <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--fg-muted)]">
+          {visual.title}
+        </div>
+        <div className={`grid grid-cols-1 ${cols} gap-3`}>
+          {visual.items.map((item, idx) => {
+            const tone = TONE_MAP[item.tone] || TONE_MAP.primary;
+            return (
+              <div key={idx} className={`rounded-2xl border ${tone.border} bg-[var(--surface-2)]/60 p-4 space-y-2`}>
+                <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${tone.badge}`}>
+                  {item.badge}
+                </span>
+                <div className="font-extrabold text-[15px] leading-snug">{item.title}</div>
+                <p className="text-sm text-[var(--fg-secondary)] whitespace-pre-line leading-relaxed m-0">
+                  {item.desc}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  if (visual.type === "compare") {
+    const leftTone = TONE_MAP[visual.leftTone] || TONE_MAP.primary;
+    const rightTone = TONE_MAP[visual.rightTone] || TONE_MAP.success;
+    return (
+      <div className="space-y-3">
+        <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--fg-muted)]">
+          {visual.title}
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div className={`rounded-2xl border ${leftTone.border} ${leftTone.bg} p-4 sm:p-5 space-y-2.5`}>
+            <div className={`font-extrabold text-sm sm:text-[15px] ${leftTone.text}`}>{visual.leftTitle}</div>
+            <ul className="list-disc pl-4 space-y-2 text-sm leading-relaxed text-[var(--fg)] m-0">
+              {visual.leftItems.map((x, i) => <li key={i}>{x}</li>)}
+            </ul>
+          </div>
+
+          <div className={`rounded-2xl border ${rightTone.border} ${rightTone.bg} p-4 sm:p-5 space-y-2.5`}>
+            <div className={`font-extrabold text-sm sm:text-[15px] ${rightTone.text}`}>{visual.rightTitle}</div>
+            <ul className="list-disc pl-4 space-y-2 text-sm leading-relaxed text-[var(--fg)] m-0">
+              {visual.rightItems.map((x, i) => <li key={i}>{x}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (visual.type === "code") {
+    return (
+      <div className="space-y-3">
+        <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--fg-muted)]">
+          {visual.title}
+        </div>
+        <pre className="rounded-2xl bg-[var(--code-bg)] text-[var(--code-fg)] p-4 sm:p-5 text-xs sm:text-[13px] font-mono-code overflow-x-auto whitespace-pre leading-relaxed border border-[var(--border)]">
+          {visual.code}
+        </pre>
+        {visual.notes?.length > 0 && (
+          <ul className="list-disc pl-5 space-y-1.5 text-sm text-[var(--fg-secondary)] leading-relaxed m-0">
+            {visual.notes.map((n, i) => <li key={i}>{n}</li>)}
+          </ul>
+        )}
+      </div>
+    );
+  }
+
+  return null;
+}
+
 export default function RoadmapView({
   store,
   onToggleLesson,
@@ -36,7 +185,6 @@ export default function RoadmapView({
   onNavigate
 }) {
   const [stageIdx, setStageIdx] = useState(0);
-  // lessonIdx: 0..(lessons.length-1) or "checkpoint" for Done Criteria & Notes
   const [activeSlot, setActiveSlot] = useState(0);
 
   const stage = ROADMAP_STAGES[stageIdx];
@@ -58,7 +206,6 @@ export default function RoadmapView({
 
   const selectStage = (idx) => {
     setStageIdx(idx);
-    // Automatically jump to first unfinished lesson in that stage for effortless studying
     const st = ROADMAP_STAGES[idx];
     const firstUnfinished = st.lessons.findIndex((l) => !store.completedLessons[l.id]);
     setActiveSlot(firstUnfinished >= 0 ? firstUnfinished : 0);
@@ -139,7 +286,7 @@ export default function RoadmapView({
 
       {/* Focused 2-Column Course Player */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left: Stage Lesson Syllabus */}
+        {/* Left: Stage Syllabus */}
         <aside className="lg:col-span-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-3">
           <div className="pb-3 border-b border-[var(--border)]">
             <div className="text-xs font-bold text-[var(--primary)] uppercase tracking-wider">
@@ -180,7 +327,6 @@ export default function RoadmapView({
               );
             })}
 
-            {/* Checkpoint Tab */}
             <button
               onClick={() => setActiveSlot("checkpoint")}
               className={`w-full text-left p-3 rounded-xl flex items-start gap-2.5 transition cursor-pointer border mt-2 ${
@@ -202,11 +348,11 @@ export default function RoadmapView({
           </div>
         </aside>
 
-        {/* Right: Spacious Single-Lesson Reading Canvas */}
-        <section className="lg:col-span-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 shadow-sm">
+        {/* Right: Easy-to-Understand Visual Lesson Reader */}
+        <section className="lg:col-span-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-8 shadow-sm">
           {!isCheckpoint && lesson ? (
             <div className="space-y-6">
-              {/* Lesson Header */}
+              {/* Header */}
               <div className="space-y-3 pb-5 border-b border-[var(--border)]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -214,7 +360,7 @@ export default function RoadmapView({
                       Bài {activeSlot + 1}/{stage.lessons.length}
                     </span>
                     <span className="inline-flex items-center gap-1 text-[var(--fg-muted)] font-medium">
-                      <Clock className="w-3.5 h-3.5" /> Thời lượng đọc: {lesson.duration}
+                      <Clock className="w-3.5 h-3.5" /> {lesson.duration}
                     </span>
                   </div>
 
@@ -226,7 +372,7 @@ export default function RoadmapView({
                       className="w-4 h-4 accent-[var(--success)] cursor-pointer"
                     />
                     <span className={store.completedLessons[lesson.id] ? "text-[var(--success)]" : "text-[var(--fg-secondary)]"}>
-                      {store.completedLessons[lesson.id] ? "Đã hoàn thành" : "Đánh dấu đã học"}
+                      {store.completedLessons[lesson.id] ? "Đã hiểu bài này" : "Đánh dấu đã học"}
                     </span>
                   </label>
                 </div>
@@ -234,49 +380,74 @@ export default function RoadmapView({
                 <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
                   {lesson.title}
                 </h2>
-
-                <div className="flex flex-wrap gap-1.5">
-                  {lesson.tags.map((t) => (
-                    <span key={t} className="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[var(--surface-2)] text-[var(--fg-secondary)]">
-                      #{t}
-                    </span>
-                  ))}
-                </div>
               </div>
 
-              {/* Clean Numbered Key Points */}
-              <div className="space-y-4">
-                <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--fg-muted)]">
-                  Kiến thức trọng tâm cần nắm
-                </div>
-                <div className="space-y-3.5">
-                  {lesson.points.map((pt, i) => (
-                    <div
-                      key={i}
-                      className="flex items-start gap-3.5 p-4 rounded-xl bg-[var(--surface-2)]/70 border border-[var(--border)]/70"
-                    >
-                      <span className="w-6 h-6 rounded-full bg-[var(--primary)] text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
-                        {i + 1}
-                      </span>
-                      <p className="text-[15px] leading-relaxed text-[var(--fg)] m-0">{pt}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* PO Callout Box */}
+              {/* 1. TL;DR 5-Second Summary */}
               <div className="rounded-2xl border border-[var(--primary)]/35 bg-[var(--primary-soft)] p-4 sm:p-5 flex items-start gap-3">
-                <Lightbulb className="w-5 h-5 text-[var(--primary)] shrink-0 mt-0.5" />
-                <div className="text-sm sm:text-[15px] leading-relaxed text-[var(--fg)]">
-                  {lesson.callout}
+                <Sparkles className="w-5 h-5 text-[var(--primary)] shrink-0 mt-0.5" />
+                <div>
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--primary)] mb-1">
+                    Hiểu cốt lõi trong 5 giây
+                  </div>
+                  <p className="text-[15.5px] font-semibold leading-relaxed text-[var(--fg)] m-0">
+                    {lesson.tldr}
+                  </p>
                 </div>
               </div>
 
-              {/* Optional Lab Shortcut */}
+              {/* 2. Everyday Analogy */}
+              {lesson.analogy && (
+                <div className="rounded-2xl border border-[var(--warning)]/35 bg-[var(--warning-soft)] p-4 sm:p-5 flex items-start gap-3">
+                  <Lightbulb className="w-5 h-5 text-[var(--warning)] shrink-0 mt-0.5" />
+                  <div className="space-y-1.5">
+                    <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--warning)]">
+                      {lesson.analogy.title}
+                    </div>
+                    <p className="text-[15px] whitespace-pre-line leading-relaxed text-[var(--fg)] m-0">
+                      {lesson.analogy.text}
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {/* 3. Visual Diagram / Comparison / Annotated Code Block */}
+              <VisualBlock visual={lesson.visual} />
+
+              {/* 4. Real Banking Example */}
+              {lesson.bankExample && (
+                <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)]/70 p-4 sm:p-5 flex items-start gap-3">
+                  <Landmark className="w-5 h-5 text-[var(--cyan)] shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--cyan)]">
+                      Ví dụ thực tế tại Ngân hàng
+                    </div>
+                    <p className="text-[15px] leading-relaxed text-[var(--fg-secondary)] m-0">
+                      {lesson.bankExample}
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {/* 5. Ready-to-Ask PO Questions */}
+              {lesson.poQuestions?.length > 0 && (
+                <div className="rounded-2xl border border-[var(--success)]/35 bg-[var(--success-soft)] p-4 sm:p-5 space-y-2.5">
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--success)] flex items-center gap-1.5">
+                    <MessageSquareText className="w-4 h-4" />
+                    Câu hỏi PO mang thẳng vào họp với SA / Dev
+                  </div>
+                  <ul className="list-disc pl-5 space-y-2 text-[14.5px] leading-relaxed text-[var(--fg)] m-0">
+                    {lesson.poQuestions.map((q, i) => (
+                      <li key={i}>&ldquo;{q}&rdquo;</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* Shortcut to Matching Interactive Lab */}
               {labLink && (
                 <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4 flex flex-wrap items-center justify-between gap-3">
                   <div className="text-sm text-[var(--fg-secondary)]">
-                    <strong>Thực hành đi đôi với học:</strong> Áp dụng ngay nội dung giai đoạn này vào phòng Lab tương tác.
+                    <strong>Muốn thấy tận mắt?</strong> Chuyển sang phòng thực hành tương tác cho chủ đề này.
                   </div>
                   <button
                     onClick={() => onNavigate(labLink.view)}
@@ -302,14 +473,14 @@ export default function RoadmapView({
                   className="px-5 py-2.5 rounded-xl text-sm font-bold bg-[var(--primary)] text-white hover:opacity-95 transition cursor-pointer inline-flex items-center gap-2 shadow-sm"
                 >
                   {activeSlot < stage.lessons.length - 1
-                    ? "Hoàn thành & Sang bài tiếp"
+                    ? "Đã hiểu & Sang bài tiếp"
                     : `Hoàn thành & Kiểm tra Đầu ra GĐ ${stage.number}`}
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
           ) : (
-            /* Checkpoint View: Done Criteria + Practice + Personal Notes */
+            /* Checkpoint View */
             <div className="space-y-6">
               <div className="pb-5 border-b border-[var(--border)]">
                 <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--success-soft)] text-[var(--success)]">
@@ -319,7 +490,7 @@ export default function RoadmapView({
                   Đầu ra Giai đoạn {stage.number}: {stage.badge}
                 </h2>
                 <p className="text-sm text-[var(--fg-secondary)] mt-1">
-                  Tích đủ các tiêu chí bên dưới để đảm bảo bạn đã thực sự nắm chắc kiến thức trước khi sang giai đoạn tiếp theo.
+                  Tích đủ các tiêu chí bên dưới để chắc chắn bạn đã thấm giai đoạn này trước khi đi tiếp.
                 </p>
               </div>
 
